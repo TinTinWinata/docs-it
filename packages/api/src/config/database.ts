@@ -34,11 +34,9 @@ export class DatabaseConfig {
 
     try {
       const options = {
-        ...config.options,
         serverSelectionTimeoutMS: config.options.serverSelectionTimeoutMS,
         socketTimeoutMS: config.options.socketTimeoutMS,
         maxPoolSize: config.options.maxPoolSize,
-        bufferMaxEntries: config.options.bufferMaxEntries,
         bufferCommands: config.options.bufferCommands,
       };
 

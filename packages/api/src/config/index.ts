@@ -29,7 +29,6 @@ class ConfigService {
           maxPoolSize: parseInt(process.env.DB_MAX_POOL_SIZE || '10', 10),
           serverSelectionTimeoutMS: parseInt(process.env.DB_SERVER_SELECTION_TIMEOUT || '5000', 10),
           socketTimeoutMS: parseInt(process.env.DB_SOCKET_TIMEOUT || '45000', 10),
-          bufferMaxEntries: parseInt(process.env.DB_BUFFER_MAX_ENTRIES || '0', 10),
           bufferCommands: process.env.DB_BUFFER_COMMANDS !== 'false',
         },
       },

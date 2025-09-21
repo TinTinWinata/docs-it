@@ -152,7 +152,6 @@ export interface AppConfig {
       maxPoolSize: number;
       serverSelectionTimeoutMS: number;
       socketTimeoutMS: number;
-      bufferMaxEntries: number;
       bufferCommands: boolean;
     };
   };

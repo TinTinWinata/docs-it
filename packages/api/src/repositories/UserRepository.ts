@@ -5,7 +5,11 @@ import crypto from 'crypto';
 
 export class UserRepository {
   async create(userData: CreateUserRequest): Promise<IUser> {
-    const user = new User(userData);
+    const user = new User({
+      email: userData.email,
+      passwordHash: userData.password,
+      profile: userData.profile
+    });
     await user.save();
     return user.toObject() as IUser;
   }
@@ -16,13 +20,13 @@ export class UserRepository {
   }
 
   async findByEmail(email: string): Promise<IUser | null> {
-    const user = await User.findOne({ email: email.toLowerCase() });
-    return user ? user.toObject() as IUser : null;
+    const user = await User.findOne({ email: email.toLowerCase() }).select('+passwordHash');
+    return user;
   }
 
   async findByIdWithPassword(id: string | Types.ObjectId): Promise<IUser | null> {
     const user = await User.findById(id);
-    return user ? user.toObject() as IUser : null;
+    return user;
   }
 
   async findAll(options: PaginationOptions): Promise<PaginatedResponse<IUser>> {

@@ -5,7 +5,7 @@ import { authenticateToken, asyncHandler, validate } from '../middleware';
 import { AuthenticatedRequest, UpdateUserProfileRequest, UpdateUserSettingsRequest, ChangePasswordRequest, DashboardData, PaginationOptions } from '../types';
 import Joi from 'joi';
 
-const router = Router();
+const router: Router = Router();
 const userRepo = new UserRepository();
 const authService = new AuthService();
 
@@ -35,7 +35,7 @@ const changePasswordSchema = Joi.object({
 });
 
 // Get current user profile
-router.get('/me', authenticateToken, asyncHandler(async (req: AuthenticatedRequest, res) => {
+router.get('/me', authenticateToken, asyncHandler(async (req: AuthenticatedRequest, res: any) => {
   const user = await userRepo.findById(req.user.id);
 
   if (!user) {
@@ -64,7 +64,7 @@ router.get('/me', authenticateToken, asyncHandler(async (req: AuthenticatedReque
 }));
 
 // Get user subscription
-router.get('/me/subscription', authenticateToken, asyncHandler(async (req: AuthenticatedRequest, res) => {
+router.get('/me/subscription', authenticateToken, asyncHandler(async (req: AuthenticatedRequest, res: any) => {
   const user = await userRepo.findById(req.user.id);
 
   if (!user) {
@@ -84,7 +84,7 @@ router.get('/me/subscription', authenticateToken, asyncHandler(async (req: Authe
 }));
 
 // Get user usage statistics
-router.get('/me/usage', authenticateToken, asyncHandler(async (req: AuthenticatedRequest, res) => {
+router.get('/me/usage', authenticateToken, asyncHandler(async (req: AuthenticatedRequest, res: any) => {
   const user = await userRepo.findById(req.user.id);
 
   if (!user) {
@@ -104,7 +104,7 @@ router.get('/me/usage', authenticateToken, asyncHandler(async (req: Authenticate
 }));
 
 // Update user profile
-router.put('/me', authenticateToken, validate(updateProfileSchema), asyncHandler(async (req: AuthenticatedRequest, res) => {
+router.put('/me', authenticateToken, validate(updateProfileSchema), asyncHandler(async (req: AuthenticatedRequest, res: any) => {
   const profileData: UpdateUserProfileRequest = req.body;
   const user = await userRepo.updateProfile(req.user.id, profileData);
 
@@ -135,7 +135,7 @@ router.put('/me', authenticateToken, validate(updateProfileSchema), asyncHandler
 }));
 
 // Update user settings
-router.put('/me/settings', authenticateToken, validate(updateSettingsSchema), asyncHandler(async (req: AuthenticatedRequest, res) => {
+router.put('/me/settings', authenticateToken, validate(updateSettingsSchema), asyncHandler(async (req: AuthenticatedRequest, res: any) => {
   const settingsData: UpdateUserSettingsRequest = req.body;
   const user = await userRepo.updateSettings(req.user.id, settingsData);
 
@@ -157,7 +157,7 @@ router.put('/me/settings', authenticateToken, validate(updateSettingsSchema), as
 }));
 
 // Change password
-router.put('/me/password', authenticateToken, validate(changePasswordSchema), asyncHandler(async (req: AuthenticatedRequest, res) => {
+router.put('/me/password', authenticateToken, validate(changePasswordSchema), asyncHandler(async (req: AuthenticatedRequest, res: any) => {
   const passwordData: ChangePasswordRequest = req.body;
   await authService.changePassword(req.user.id, passwordData.currentPassword, passwordData.newPassword);
 
@@ -169,7 +169,7 @@ router.put('/me/password', authenticateToken, validate(changePasswordSchema), as
 }));
 
 // Get user dashboard
-router.get('/me/dashboard', authenticateToken, asyncHandler(async (req: AuthenticatedRequest, res) => {
+router.get('/me/dashboard', authenticateToken, asyncHandler(async (req: AuthenticatedRequest, res: any) => {
   const user = await userRepo.findById(req.user.id);
   if (!user) {
     res.status(404).json({
@@ -206,7 +206,7 @@ router.get('/me/dashboard', authenticateToken, asyncHandler(async (req: Authenti
 }));
 
 // Get user documents with pagination
-router.get('/me/documents', authenticateToken, asyncHandler(async (req: AuthenticatedRequest, res) => {
+router.get('/me/documents', authenticateToken, asyncHandler(async (req: AuthenticatedRequest, res: any ) => {
   const page = parseInt(req.query.page as string) || 1;
   const limit = parseInt(req.query.limit as string) || 10;
 

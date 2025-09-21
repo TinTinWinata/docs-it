@@ -14,10 +14,24 @@ import authRoutes from './controllers/authController';
 import userRoutes from './controllers/userController';
 import documentRoutes from './controllers/documentController';
 
-const app = express();
+const app: express.Application = express();
 
 // Middleware
-app.use(helmet());
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'self'"],
+      scriptSrc: ["'self'", "'unsafe-inline'"],
+      styleSrc: ["'self'", "'unsafe-inline'"],
+      imgSrc: ["'self'", "data:"],
+      connectSrc: ["'self'"],
+      fontSrc: ["'self'", "https:", "data:"],
+      objectSrc: ["'none'"],
+      mediaSrc: ["'self'"],
+      frameSrc: ["'self'"],
+    },
+  },
+}));
 app.use(corsMiddleware);
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
@@ -45,6 +59,9 @@ app.get('/health', async (_req, res) => {
     timestamp: new Date()
   });
 });
+
+// Chrome Extension Routes (direct access without /api prefix)
+app.use('/auth', authRateLimiter.middleware, authRoutes);
 
 // API Routes
 app.use('/api/auth', authRateLimiter.middleware, authRoutes);

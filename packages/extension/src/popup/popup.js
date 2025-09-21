@@ -173,12 +173,37 @@ class Popup {
       const loginUrl = `${API_BASE_URL}/auth/chrome-login`;
       chrome.tabs.create({ url: loginUrl });
 
-      // Listen for login success message
-      chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-        if (message.type === 'LOGIN_SUCCESS') {
-          this.handleLoginSuccess(message.data);
-        }
-      });
+      // Set up listener for login success (with timeout)
+      const checkLoginStatus = () => {
+        // Check if the login tab is still open and poll for auth data
+        chrome.tabs.query({}, (tabs) => {
+          const loginTab = tabs.find(tab => tab.url && tab.url.includes('/auth/chrome-login'));
+          if (loginTab) {
+            // Inject content script to check localStorage
+            chrome.scripting.executeScript({
+              target: { tabId: loginTab.id },
+              func: () => {
+                const authData = localStorage.getItem('chrome_extension_auth');
+                return authData ? JSON.parse(authData) : null;
+              }
+            }, (results) => {
+              if (results && results[0] && results[0].result) {
+                const authData = results[0].result;
+                if (authData.type === 'LOGIN_SUCCESS') {
+                  this.handleLoginSuccess(authData.data);
+                  chrome.tabs.remove(loginTab.id);
+                }
+              } else {
+                // Continue polling
+                setTimeout(checkLoginStatus, 1000);
+              }
+            });
+          }
+        });
+      };
+
+      // Start polling after a short delay
+      setTimeout(checkLoginStatus, 1000);
     } catch (error) {
       console.error('Error initiating login:', error);
     }
@@ -190,12 +215,37 @@ class Popup {
       const signupUrl = `${API_BASE_URL}/auth/chrome-signup`;
       chrome.tabs.create({ url: signupUrl });
 
-      // Listen for signup success message
-      chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-        if (message.type === 'SIGNUP_SUCCESS') {
-          this.handleLoginSuccess(message.data);
-        }
-      });
+      // Set up listener for signup success (with timeout)
+      const checkSignupStatus = () => {
+        // Check if the signup tab is still open and poll for auth data
+        chrome.tabs.query({}, (tabs) => {
+          const signupTab = tabs.find(tab => tab.url && tab.url.includes('/auth/chrome-signup'));
+          if (signupTab) {
+            // Inject content script to check localStorage
+            chrome.scripting.executeScript({
+              target: { tabId: signupTab.id },
+              func: () => {
+                const authData = localStorage.getItem('chrome_extension_auth');
+                return authData ? JSON.parse(authData) : null;
+              }
+            }, (results) => {
+              if (results && results[0] && results[0].result) {
+                const authData = results[0].result;
+                if (authData.type === 'SIGNUP_SUCCESS') {
+                  this.handleLoginSuccess(authData.data);
+                  chrome.tabs.remove(signupTab.id);
+                }
+              } else {
+                // Continue polling
+                setTimeout(checkSignupStatus, 1000);
+              }
+            });
+          }
+        });
+      };
+
+      // Start polling after a short delay
+      setTimeout(checkSignupStatus, 1000);
     } catch (error) {
       console.error('Error initiating signup:', error);
     }
