@@ -1,0 +1,26 @@
+{
+  "name": "docs-it-shared",
+  "version": "1.0.0",
+  "description": "Shared code for docs-it",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "lint": "eslint src/**/*.ts",
+    "lint:fix": "eslint src/**/*.ts --fix",
+    "type-check": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.5",
+    "@types/jest": "^29.5.11",
+    "vite": "5.0.10",
+    "ts-jest": "^29.1.1",
+    "jest": "29.7.0",
+    "@jest/globals": "^29.7.0"
+  }
+}
