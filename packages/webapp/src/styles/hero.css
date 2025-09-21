@@ -1,0 +1,362 @@
+/**
+ * Hero Section Styles
+ * Mobile-responsive and performance-optimized hero section
+ */
+
+/* Hero section base styles */
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffffff 0%, #fafafa 50%, #f0f8ff 100%);
+}
+
+/* Performance optimizations */
+.hero-animated-element {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Typography responsive scaling */
+.hero-headline {
+  font-family: 'EB Garamond', 'Bureau Grot', Georgia, 'Times New Roman', serif;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* Mobile typography scaling */
+@media (max-width: 475px) {
+  .hero-headline {
+    font-size: 2.5rem; /* 40px */
+    line-height: 1.2;
+  }
+
+  .hero-subheadline {
+    font-size: 1rem; /* 16px */
+    line-height: 1.5;
+  }
+}
+
+@media (min-width: 476px) and (max-width: 640px) {
+  .hero-headline {
+    font-size: 3rem; /* 48px */
+  }
+
+  .hero-subheadline {
+    font-size: 1.125rem; /* 18px */
+  }
+}
+
+@media (min-width: 641px) and (max-width: 768px) {
+  .hero-headline {
+    font-size: 3.5rem; /* 56px */
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .hero-headline {
+    font-size: 4rem; /* 64px */
+  }
+}
+
+@media (min-width: 1025px) {
+  .hero-headline {
+    font-size: 4.5rem; /* 72px */
+  }
+}
+
+/* Button responsive sizing */
+@media (max-width: 640px) {
+  .hero-cta-button {
+    width: 100%;
+    padding: 1rem 2rem;
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 641px) {
+  .hero-cta-button {
+    padding: 1rem 2rem;
+    font-size: 1.125rem;
+  }
+}
+
+/* Mockup responsive behavior */
+.hero-mockup {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+@media (max-width: 768px) {
+  .hero-mockup {
+    max-width: 90%;
+    margin: 0 auto;
+  }
+
+  .hero-mockup-floating {
+    transform: none !important;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .hero-mockup {
+    max-width: 85%;
+  }
+}
+
+/* Background animations performance */
+.hero-background {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-background::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle at center,
+    rgba(0, 102, 204, 0.05) 0%,
+    transparent 70%
+  );
+  animation: hero-background-pulse 8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes hero-background-pulse {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.1) rotate(180deg);
+    opacity: 0.6;
+  }
+}
+
+/* Particle animations */
+.hero-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(0, 102, 204, 0.4);
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.hero-particle:nth-child(1) {
+  animation: hero-particle-float-1 6s ease-in-out infinite;
+}
+
+.hero-particle:nth-child(2) {
+  animation: hero-particle-float-2 8s ease-in-out infinite 1s;
+}
+
+.hero-particle:nth-child(3) {
+  animation: hero-particle-float-3 10s ease-in-out infinite 2s;
+}
+
+@keyframes hero-particle-float-1 {
+  0%, 100% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-50px) translateX(20px) scale(1.2);
+    opacity: 0.8;
+  }
+}
+
+@keyframes hero-particle-float-2 {
+  0%, 100% {
+    transform: translateY(0) translateX(0) scale(0.8);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(-40px) translateX(-15px) scale(1.1);
+    opacity: 0.9;
+  }
+}
+
+@keyframes hero-particle-float-3 {
+  0%, 100% {
+    transform: translateY(0) translateX(0) scale(0.9);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translateY(-60px) translateX(10px) scale(1.3);
+    opacity: 0.7;
+  }
+}
+
+/* Scroll indicator styles */
+.hero-scroll-indicator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  cursor: pointer;
+  user-select: none;
+}
+
+.hero-scroll-mouse {
+  width: 24px;
+  height: 40px;
+  border: 2px solid currentColor;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-scroll-wheel {
+  width: 2px;
+  height: 12px;
+  background: currentColor;
+  border-radius: 1px;
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: hero-scroll-wheel 2s ease-in-out infinite;
+}
+
+@keyframes hero-scroll-wheel {
+  0% {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(-50%) translateY(12px);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Trust indicators responsive layout */
+.hero-trust-indicators {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .hero-trust-indicators {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-trust-indicators {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .hero-animated-element,
+  .hero-particle,
+  .hero-background::before,
+  .hero-scroll-wheel {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .hero-mockup-floating {
+    animation: none !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .hero-section {
+    background: #ffffff;
+  }
+
+  .hero-particle {
+    background: #000000;
+  }
+
+  .hero-background::before {
+    display: none;
+  }
+}
+
+/* Print styles */
+@media print {
+  .hero-section {
+    min-height: auto;
+    page-break-inside: avoid;
+  }
+
+  .hero-animated-element,
+  .hero-particle,
+  .hero-background,
+  .hero-scroll-indicator {
+    display: none;
+  }
+}
+
+/* Focus management for animations */
+.hero-section:focus-within .hero-animated-element {
+  animation-play-state: paused;
+}
+
+/* Performance monitoring */
+.hero-performance-monitor {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 8px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 12px;
+  z-index: 9999;
+  display: none;
+}
+
+/* Development mode performance monitor */
+body[data-env="development"] .hero-performance-monitor {
+  display: block;
+}
+
+/* Intersection observer optimizations */
+.hero-lazy-animation {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease-out;
+}
+
+.hero-lazy-animation.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Container queries for advanced responsive design */
+@container (max-width: 768px) {
+  .hero-content {
+    text-align: center;
+  }
+
+  .hero-cta-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+}

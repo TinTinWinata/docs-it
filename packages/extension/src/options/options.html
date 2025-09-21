@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docs-It Settings</title>
+    <link rel="stylesheet" href="options.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">D</div>
+            <h1>Docs-It Settings</h1>
+            <p class="subtitle">Configure your documentation generation preferences</p>
+        </header>
+
+        <main>
+            <!-- Recording Settings -->
+            <section class="settings-section">
+                <h2>Recording Settings</h2>
+
+                <div class="setting-item">
+                    <label class="setting-label">
+                        <input type="checkbox" id="autoCaptureScreenshots">
+                        Auto-capture screenshots
+                    </label>
+                    <p class="setting-description">Automatically capture screenshots when recording</p>
+                </div>
+
+                <div class="setting-item">
+                    <label for="screenshotQuality" class="setting-label">Screenshot Quality</label>
+                    <select id="screenshotQuality" class="setting-input">
+                        <option value="0.6">Low (60%)</option>
+                        <option value="0.8" selected>Medium (80%)</option>
+                        <option value="1.0">High (100%)</option>
+                    </select>
+                    <p class="setting-description">Higher quality uses more storage space</p>
+                </div>
+
+                <div class="setting-item">
+                    <label for="maxRecordingDuration" class="setting-label">Max Recording Duration</label>
+                    <select id="maxRecordingDuration" class="setting-input">
+                        <option value="600000">10 minutes</option>
+                        <option value="1800000" selected>30 minutes</option>
+                        <option value="3600000">1 hour</option>
+                    </select>
+                    <p class="setting-description">Maximum time for a single recording session</p>
+                </div>
+            </section>
+
+            <!-- Appearance Settings -->
+            <section class="settings-section">
+                <h2>Appearance</h2>
+
+                <div class="setting-item">
+                    <label for="theme" class="setting-label">Theme</label>
+                    <select id="theme" class="setting-input">
+                        <option value="light" selected>Light</option>
+                        <option value="dark">Dark</option>
+                        <option value="system">System</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Notification Settings -->
+            <section class="settings-section">
+                <h2>Notifications</h2>
+
+                <div class="setting-item">
+                    <label class="setting-label">
+                        <input type="checkbox" id="enableNotifications" checked>
+                        Enable notifications
+                    </label>
+                    <p class="setting-description">Show notifications for recording events</p>
+                </div>
+            </section>
+
+            <!-- API Settings -->
+            <section class="settings-section">
+                <h2>API Configuration</h2>
+
+                <div class="setting-item">
+                    <label for="apiBaseUrl" class="setting-label">API Base URL</label>
+                    <input type="url" id="apiBaseUrl" class="setting-input" value="http://localhost:3001/api">
+                    <p class="setting-description">Base URL for the Docs-It API</p>
+                </div>
+
+                <div class="setting-item">
+                    <button id="testConnection" class="btn btn-secondary">Test Connection</button>
+                    <span id="connectionStatus" class="status-text"></span>
+                </div>
+            </section>
+
+            <!-- Data & Storage -->
+            <section class="settings-section">
+                <h2>Data & Storage</h2>
+
+                <div class="setting-item">
+                    <div class="storage-info">
+                        <p><strong>Storage Used:</strong> <span id="storageUsed">0 KB</span></p>
+                        <p><strong>Total Available:</strong> <span id="storageTotal">10 MB</span></p>
+                        <div class="storage-bar">
+                            <div id="storageProgress" class="storage-progress"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <button id="clearData" class="btn btn-danger">Clear All Data</button>
+                    <p class="setting-description">Remove all stored recordings and settings</p>
+                </div>
+
+                <div class="setting-item">
+                    <button id="exportData" class="btn btn-secondary">Export Data</button>
+                    <button id="importData" class="btn btn-secondary">Import Data</button>
+                    <input type="file" id="importFile" accept=".json" style="display: none;">
+                </div>
+            </section>
+
+            <!-- About -->
+            <section class="settings-section">
+                <h2>About</h2>
+
+                <div class="about-info">
+                    <p><strong>Version:</strong> 1.0.0</p>
+                    <p><strong>Docs-It</strong> is an intelligent documentation generator that captures your workflow and creates beautiful documentation automatically.</p>
+                    <p>
+                        <a href="https://docs-it.com" target="_blank">Website</a> •
+                        <a href="https://docs-it.com/docs" target="_blank">Documentation</a> •
+                        <a href="https://docs-it.com/support" target="_blank">Support</a>
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="actions">
+                <button id="saveSettings" class="btn btn-primary">Save Settings</button>
+                <button id="resetSettings" class="btn btn-secondary">Reset to Defaults</button>
+            </div>
+        </footer>
+    </div>
+
+    <script type="module" src="options.js"></script>
+</body>
+</html>

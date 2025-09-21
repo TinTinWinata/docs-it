@@ -1,32 +1,59 @@
 {
   "manifest_version": 3,
-  "name": "docs-it",
+  "name": "Docs-It - Document Generator",
   "version": "1.0.0",
-  "description": "Screenshot and documentation management",
+  "description": "Capture screenshots and generate documentation automatically",
+  "author": "Docs-It Team",
+  "homepage_url": "https://docs-it.com",
   "permissions": [
     "activeTab",
     "storage",
-    "scripting"
+    "scripting",
+    "tabs"
   ],
   "host_permissions": [
-    "http://localhost:3001/*"
+    "http://localhost:3001/*",
+    "https://api.docs-it.com/*",
+    "https://app.docs-it.com/*"
   ],
   "action": {
-    "default_popup": "popup.html"
+    "default_popup": "popup/popup.html",
+    "default_title": "Docs-It - Document Generator",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "32": "assets/icons/icon32.png",
+      "48": "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    }
   },
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
-      "js": ["content.js"],
-      "css": ["content.css"]
+      "js": ["shared/constants.js", "shared/storage.js", "shared/api.js", "content/dom-interaction.js", "content/session-manager.js", "content/screenshot.js", "content/screenshot-tools.js", "content/screenshot-manager.js", "content/document-generator.js", "content/document-editor.js", "content/recorder.js", "content/content.js"],
+      "run_at": "document_end"
     }
   ],
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "background/background.js",
+    "type": "module"
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
   },
   "icons": {
-    "16": "icon16.png",
-    "48": "icon48.png",
-    "128": "icon128.png"
+    "16": "assets/icons/icon16.png",
+    "32": "assets/icons/icon32.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["assets/*", "shared/*"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
   }
 }

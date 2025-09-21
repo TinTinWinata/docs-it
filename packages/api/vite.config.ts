@@ -10,14 +10,14 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     lib: {
-      entry: resolve(__dirname, 'src/app.ts'),
+      entry: resolve(__dirname, 'src/server.ts'),
       formats: ['cjs'],
-      fileName: 'app',
+      fileName: 'server',
     },
     rollupOptions: {
       external: ['express', 'cors', 'helmet', 'docs-it-shared'],
       output: {
-        entryFileNames: 'app.js',
+        entryFileNames: 'server.js',
       },
     },
     target: 'node18',

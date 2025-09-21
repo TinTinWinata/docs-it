@@ -1,24 +1,71 @@
 import express from 'express';
-import cors from 'cors';
 import helmet from 'helmet';
-import { createApiResponse } from 'docs-it-shared';
+import { DatabaseConfig } from './config/database';
+import { config } from './config';
+import {
+  corsMiddleware,
+  defaultRateLimiter,
+  authRateLimiter,
+  apiRateLimiter,
+  errorHandler,
+  notFoundHandler
+} from './middleware';
+import authRoutes from './controllers/authController';
+import userRoutes from './controllers/userController';
+import documentRoutes from './controllers/documentController';
 
 const app = express();
-const PORT = process.env.PORT || 3001;
 
 // Middleware
 app.use(helmet());
-app.use(cors());
-app.use(express.json());
+app.use(corsMiddleware);
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: true }));
 
-// Health check endpoint
-app.get('/health', (_, res) => {
-  res.json(createApiResponse({ status: 'ok', timestamp: new Date().toISOString() }));
+// Rate limiting
+app.use(defaultRateLimiter.middleware);
+
+// Request logging
+app.use((req, _res, next) => {
+  console.log(`${new Date().toISOString()} - ${req.method} ${req.path} - ${req.ip}`);
+  next();
 });
 
-// Start server
-app.listen(PORT, () => {
-  console.log(`API server running on port ${PORT}`);
+// Health check endpoint
+app.get('/health', async (_req, res) => {
+  const dbHealth = await DatabaseConfig.getInstance().healthCheck();
+  res.json({
+    success: true,
+    data: {
+      status: dbHealth ? 'healthy' : 'unhealthy',
+      database: dbHealth ? 'connected' : 'disconnected',
+      timestamp: new Date().toISOString(),
+      environment: config.environment
+    },
+    timestamp: new Date()
+  });
+});
+
+// API Routes
+app.use('/api/auth', authRateLimiter.middleware, authRoutes);
+app.use('/api/users', apiRateLimiter.middleware, userRoutes);
+app.use('/api/documents', apiRateLimiter.middleware, documentRoutes);
+
+// Error handling
+app.use(notFoundHandler);
+app.use(errorHandler);
+
+// Graceful shutdown
+process.on('SIGTERM', async () => {
+  console.log('SIGTERM received, shutting down gracefully');
+  await DatabaseConfig.getInstance().disconnect();
+  process.exit(0);
+});
+
+process.on('SIGINT', async () => {
+  console.log('SIGINT received, shutting down gracefully');
+  await DatabaseConfig.getInstance().disconnect();
+  process.exit(0);
 });
 
 export default app;
