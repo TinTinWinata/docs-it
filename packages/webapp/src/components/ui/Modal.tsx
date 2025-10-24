@@ -122,7 +122,7 @@ const Modal: React.FC<ModalProps> = ({
               )}
 
               {/* Content */}
-              <div className={clsx('p-6', { 'pt-0': title || showCloseButton })}>
+              <div className={clsx('p-6')}>
                 {children}
               </div>
             </motion.div>
