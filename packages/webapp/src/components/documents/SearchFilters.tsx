@@ -65,26 +65,28 @@ const SearchFilters: React.FC<SearchFiltersProps> = ({
         {/* Status filter */}
         <Select
           value={filters.status || 'all'}
-          onValueChange={handleStatusChange}
-        >
-          <option value="all">All Status</option>
-          <option value="draft">Draft</option>
-          <option value="processing">Processing</option>
-          <option value="ready">Ready</option>
-          <option value="failed">Failed</option>
-        </Select>
+          onChange={(e) => handleStatusChange(e.target.value)}
+          options={[
+            { value: 'all', label: 'All Status' },
+            { value: 'draft', label: 'Draft' },
+            { value: 'processing', label: 'Processing' },
+            { value: 'ready', label: 'Ready' },
+            { value: 'failed', label: 'Failed' },
+          ]}
+        />
 
         {/* Sort options */}
         <Select
           value={`${filters.sortBy || 'createdAt'}-${filters.sortOrder || 'desc'}`}
-          onValueChange={handleSortChange}
-        >
-          <option value="createdAt-desc">Newest First</option>
-          <option value="createdAt-asc">Oldest First</option>
-          <option value="title-asc">Title A-Z</option>
-          <option value="title-desc">Title Z-A</option>
-          <option value="updatedAt-desc">Recently Updated</option>
-        </Select>
+          onChange={(e) => handleSortChange(e.target.value)}
+          options={[
+            { value: 'createdAt-desc', label: 'Newest First' },
+            { value: 'createdAt-asc', label: 'Oldest First' },
+            { value: 'title-asc', label: 'Title A-Z' },
+            { value: 'title-desc', label: 'Title Z-A' },
+            { value: 'updatedAt-desc', label: 'Recently Updated' },
+          ]}
+        />
       </div>
 
       {/* Results summary and clear filters */}

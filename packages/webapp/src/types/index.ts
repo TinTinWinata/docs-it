@@ -43,6 +43,7 @@ export interface RegisterRequest {
     firstName?: string;
     lastName?: string;
   };
+  plan?: 'free' | 'pro';
 }
 
 export interface AuthResponse {
@@ -174,6 +175,7 @@ export interface UsageAnalytics {
     month: string;
     documents: number;
   }[];
+  featuresUsed: string[];
 }
 
 export interface SubscriptionAnalytics {

@@ -1,9 +1,9 @@
 // API Configuration
-export const API_BASE_URL = 'http://localhost:3001/api';
-export const API_TIMEOUT = 30000;
+const API_BASE_URL = 'http://localhost:3001/api';
+const API_TIMEOUT = 30000;
 
 // Storage Keys
-export const STORAGE_KEYS = {
+const STORAGE_KEYS = {
   AUTH_TOKEN: 'auth_token',
   REFRESH_TOKEN: 'refresh_token',
   USER_DATA: 'user_data',
@@ -12,7 +12,7 @@ export const STORAGE_KEYS = {
 };
 
 // Extension Settings Defaults
-export const DEFAULT_SETTINGS = {
+const DEFAULT_SETTINGS = {
   autoCaptureScreenshots: true,
   screenshotQuality: 0.8,
   maxRecordingDuration: 1800000, // 30 minutes
@@ -22,7 +22,7 @@ export const DEFAULT_SETTINGS = {
 };
 
 // Recording States
-export const RECORDING_STATES = {
+const RECORDING_STATES = {
   IDLE: 'idle',
   RECORDING: 'recording',
   PAUSED: 'paused',
@@ -30,7 +30,7 @@ export const RECORDING_STATES = {
 };
 
 // Message Types
-export const MESSAGE_TYPES = {
+const MESSAGE_TYPES = {
   START_RECORDING: 'START_RECORDING',
   STOP_RECORDING: 'STOP_RECORDING',
   PAUSE_RECORDING: 'PAUSE_RECORDING',
@@ -47,13 +47,13 @@ export const MESSAGE_TYPES = {
 };
 
 // Chrome Extension Permissions
-export const PERMISSIONS = {
+const PERMISSIONS = {
   REQUIRED: ['activeTab', 'storage', 'scripting', 'tabs'],
   OPTIONAL: ['downloads', 'notifications']
 };
 
 // Content Script Selectors
-export const SELECTORS = {
+const SELECTORS = {
   HIGHLIGHT_CLASS: 'docs-it-highlight',
   RECORDING_INDICATOR: 'docs-it-recording-indicator',
   ELEMENT_OVERLAY: 'docs-it-element-overlay',
@@ -61,7 +61,7 @@ export const SELECTORS = {
 };
 
 // Error Types
-export const ERROR_TYPES = {
+const ERROR_TYPES = {
   AUTH_REQUIRED: 'AUTH_REQUIRED',
   NETWORK_ERROR: 'NETWORK_ERROR',
   PERMISSION_DENIED: 'PERMISSION_DENIED',
@@ -71,7 +71,7 @@ export const ERROR_TYPES = {
 };
 
 // Document Status
-export const DOCUMENT_STATUS = {
+const DOCUMENT_STATUS = {
   DRAFT: 'draft',
   PROCESSING: 'processing',
   READY: 'ready',
@@ -79,13 +79,47 @@ export const DOCUMENT_STATUS = {
 };
 
 // User Plans
-export const USER_PLANS = {
+const USER_PLANS = {
   FREE: 'free',
   PRO: 'pro'
 };
 
 // Screenshot Formats
-export const SCREENSHOT_FORMATS = {
+const SCREENSHOT_FORMATS = {
   PNG: 'png',
   JPEG: 'jpeg'
 };
+
+// Export for build process (ES6 modules)
+export {
+  API_BASE_URL,
+  API_TIMEOUT,
+  STORAGE_KEYS,
+  DEFAULT_SETTINGS,
+  RECORDING_STATES,
+  MESSAGE_TYPES,
+  PERMISSIONS,
+  SELECTORS,
+  ERROR_TYPES,
+  DOCUMENT_STATUS,
+  USER_PLANS,
+  SCREENSHOT_FORMATS
+};
+
+// Make constants available globally for content scripts at runtime
+if (typeof window !== 'undefined') {
+  window.DocsItConstants = {
+    API_BASE_URL,
+    API_TIMEOUT,
+    STORAGE_KEYS,
+    DEFAULT_SETTINGS,
+    RECORDING_STATES,
+    MESSAGE_TYPES,
+    PERMISSIONS,
+    SELECTORS,
+    ERROR_TYPES,
+    DOCUMENT_STATUS,
+    USER_PLANS,
+    SCREENSHOT_FORMATS
+  };
+}

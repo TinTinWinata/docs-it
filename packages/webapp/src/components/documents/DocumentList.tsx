@@ -1,12 +1,10 @@
 import React, { useState, useCallback } from 'react';
-import { useDocuments, useFolders, useTags } from '../../hooks/useApi';
-import { Document, ViewMode, DocumentFilters, Folder, Tag } from '../../types';
+import { useDocuments } from '../../hooks/useApi';
+import { Document, ViewMode, DocumentFilters } from '../../types';
 import { Button } from '../ui/Button';
 import { Select } from '../ui/Select';
 import SearchFilters from './SearchFilters';
 import DocumentCard from './DocumentCard';
-import FolderTree from './FolderTree';
-import TagsManager from './TagsManager';
 
 interface DocumentListProps {
   onDocumentSelect: (document: Document) => void;
@@ -23,9 +21,6 @@ const DocumentList: React.FC<DocumentListProps> = ({
     type: 'grid',
     density: 'normal',
   });
-  const [selectedFolderId, setSelectedFolderId] = useState<string | null>(null);
-  const [selectedTagIds, setSelectedTagIds] = useState<string[]>([]);
-  const [showOrganizationPanel, setShowOrganizationPanel] = useState(true);
   const [selectedDocuments, setSelectedDocuments] = useState<Set<string>>(new Set());
   const [showBulkActions, setShowBulkActions] = useState(false);
 
@@ -34,13 +29,7 @@ const DocumentList: React.FC<DocumentListProps> = ({
     loading,
     error,
     refetch,
-  } = useDocuments(currentPage, 12, { ...filters, folderId: selectedFolderId, tagIds: selectedTagIds });
-
-  const { data: foldersResponse, refetch: refetchFolders } = useFolders();
-  const { data: tagsResponse, refetch: refetchTags } = useTags();
-
-  const folders = foldersResponse?.data || [];
-  const tags = tagsResponse?.data || [];
+  } = useDocuments(currentPage, 12, filters);
 
   const documents = documentsResponse?.data || [];
   const pagination = documentsResponse?.pagination;
@@ -61,92 +50,6 @@ const DocumentList: React.FC<DocumentListProps> = ({
     }
   };
 
-  // Folder handlers
-  const handleFolderSelect = (folder: Folder) => {
-    setSelectedFolderId(folder.id || null);
-    setCurrentPage(1);
-  };
-
-  const handleFolderCreate = async (name: string, parentId?: string) => {
-    try {
-      const { apiService } = await import('../../services/api');
-      await apiService.createFolder({ name, parentId });
-      refetchFolders();
-    } catch (error) {
-      console.error('Failed to create folder:', error);
-      alert('Failed to create folder. Please try again.');
-    }
-  };
-
-  const handleFolderUpdate = async (folderId: string, updates: Partial<Folder>) => {
-    try {
-      const { apiService } = await import('../../services/api');
-      await apiService.updateFolder(folderId, updates);
-      refetchFolders();
-    } catch (error) {
-      console.error('Failed to update folder:', error);
-      alert('Failed to update folder. Please try again.');
-    }
-  };
-
-  const handleFolderDelete = async (folderId: string) => {
-    try {
-      const { apiService } = await import('../../services/api');
-      await apiService.deleteFolder(folderId);
-      if (selectedFolderId === folderId) {
-        setSelectedFolderId(null);
-      }
-      refetchFolders();
-    } catch (error) {
-      console.error('Failed to delete folder:', error);
-      alert('Failed to delete folder. Please try again.');
-    }
-  };
-
-  // Tag handlers
-  const handleTagSelect = (tagId: string) => {
-    setSelectedTagIds(prev => [...prev, tagId]);
-    setCurrentPage(1);
-  };
-
-  const handleTagDeselect = (tagId: string) => {
-    setSelectedTagIds(prev => prev.filter(id => id !== tagId));
-    setCurrentPage(1);
-  };
-
-  const handleTagCreate = async (name: string, color?: string) => {
-    try {
-      const { apiService } = await import('../../services/api');
-      await apiService.createTag({ name, color });
-      refetchTags();
-    } catch (error) {
-      console.error('Failed to create tag:', error);
-      alert('Failed to create tag. Please try again.');
-    }
-  };
-
-  const handleTagUpdate = async (tagId: string, updates: Partial<Tag>) => {
-    try {
-      const { apiService } = await import('../../services/api');
-      await apiService.updateTag(tagId, updates);
-      refetchTags();
-    } catch (error) {
-      console.error('Failed to update tag:', error);
-      alert('Failed to update tag. Please try again.');
-    }
-  };
-
-  const handleTagDelete = async (tagId: string) => {
-    try {
-      const { apiService } = await import('../../services/api');
-      await apiService.deleteTag(tagId);
-      setSelectedTagIds(prev => prev.filter(id => id !== tagId));
-      refetchTags();
-    } catch (error) {
-      console.error('Failed to delete tag:', error);
-      alert('Failed to delete tag. Please try again.');
-    }
-  };
 
   // Bulk selection handlers
   const handleDocumentSelect = (documentId: string, isSelected: boolean) => {
@@ -202,41 +105,6 @@ const DocumentList: React.FC<DocumentListProps> = ({
     }
   };
 
-  const handleBulkTag = async (tagId: string) => {
-    if (selectedDocuments.size === 0) return;
-
-    try {
-      const { apiService } = await import('../../services/api');
-      await Promise.all(
-        Array.from(selectedDocuments).map(docId =>
-          apiService.updateDocument(docId, { tagIds: [tagId] })
-        )
-      );
-      setSelectedDocuments(new Set());
-      refetch();
-    } catch (error) {
-      console.error('Failed to tag documents:', error);
-      alert('Failed to tag documents. Please try again.');
-    }
-  };
-
-  const handleBulkFolder = async (folderId: string) => {
-    if (selectedDocuments.size === 0) return;
-
-    try {
-      const { apiService } = await import('../../services/api');
-      await Promise.all(
-        Array.from(selectedDocuments).map(docId =>
-          apiService.updateDocument(docId, { folderId })
-        )
-      );
-      setSelectedDocuments(new Set());
-      refetch();
-    } catch (error) {
-      console.error('Failed to move documents:', error);
-      alert('Failed to move documents. Please try again.');
-    }
-  };
 
   const handleDelete = async (document: Document) => {
     try {
@@ -298,69 +166,11 @@ const DocumentList: React.FC<DocumentListProps> = ({
   }
 
   return (
-    <div className="flex gap-6">
-      {/* Organization Panel */}
-      <div className={`w-80 flex-shrink-0 ${showOrganizationPanel ? 'block' : 'hidden'}`}>
-        <div className="bg-white rounded-lg border border-gray-200 p-6 sticky top-6">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-medium text-gray-900">Organization</h3>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setShowOrganizationPanel(!showOrganizationPanel)}
-            >
-              ←
-            </Button>
-          </div>
-
-          {/* Folder Tree */}
-          <div className="mb-6">
-            <FolderTree
-              folders={folders}
-              selectedFolderId={selectedFolderId}
-              onFolderSelect={handleFolderSelect}
-              onFolderCreate={handleFolderCreate}
-              onFolderUpdate={handleFolderUpdate}
-              onFolderDelete={handleFolderDelete}
-            />
-          </div>
-
-          {/* Tags Manager */}
-          <div>
-            <TagsManager
-              tags={tags}
-              selectedTags={selectedTagIds}
-              onTagSelect={handleTagSelect}
-              onTagDeselect={handleTagDeselect}
-              onTagCreate={handleTagCreate}
-              onTagUpdate={handleTagUpdate}
-              onTagDelete={handleTagDelete}
-            />
-          </div>
+    <div>
+      {/* Header */}
+      <div className="flex items-center justify-between mb-6">
+        <div>
         </div>
-      </div>
-
-      {/* Main Content */}
-      <div className="flex-1 min-w-0">
-        {/* Header */}
-        <div className="flex items-center justify-between mb-6">
-          <div className="flex items-center space-x-4">
-            {!showOrganizationPanel && (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setShowOrganizationPanel(true)}
-              >
-                → Organization
-              </Button>
-            )}
-            <div>
-              <h2 className="text-2xl font-bold text-gray-900">Documents</h2>
-              <p className="text-gray-600 mt-1">
-                Manage and organize your documentation
-              </p>
-            </div>
-          </div>
           <div className="flex items-center space-x-4">
             {/* View mode selector */}
             <Select
@@ -411,27 +221,6 @@ const DocumentList: React.FC<DocumentListProps> = ({
               </div>
 
               <div className="flex items-center space-x-2">
-                {/* Move to Folder */}
-                <Select
-                  value=""
-                  onChange={(e) => handleBulkFolder(e.target.value)}
-                  placeholder="Move to folder..."
-                  options={[
-                    { value: '', label: 'Move to folder...', disabled: true },
-                    ...folders.map(folder => ({ value: folder.id, label: folder.name }))
-                  ]}
-                />
-
-                {/* Add Tags */}
-                <Select
-                  value=""
-                  onChange={(e) => handleBulkTag(e.target.value)}
-                  placeholder="Add tags..."
-                  options={[
-                    { value: '', label: 'Add tags...', disabled: true },
-                    ...tags.map(tag => ({ value: tag.id, label: tag.name }))
-                  ]}
-                />
 
                 <Button
                   variant="outline"
@@ -538,7 +327,6 @@ const DocumentList: React.FC<DocumentListProps> = ({
           )}
         </>
       )}
-      </div>
     </div>
   );
 };

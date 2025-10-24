@@ -20,6 +20,7 @@
     "react-router-dom": "^6.21.1",
     "framer-motion": "^10.16.16",
     "clsx": "^2.0.0",
+    "lucide-react": "^0.263.1",
     "docs-it-shared": "workspace:*"
   },
   "devDependencies": {

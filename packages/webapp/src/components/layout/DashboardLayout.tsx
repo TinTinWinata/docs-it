@@ -1,26 +1,33 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Outlet } from 'react-router-dom';
-import Sidebar from './Sidebar';
-import TopNav from './TopNav';
+import ResponsiveLayout from './ResponsiveLayout';
+import { Button } from '../ui';
 
-const DashboardLayout: React.FC = () => {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+interface DashboardLayoutProps { 
+  title: string;
+  subtitle: string;
+}
 
+const DashboardLayout: React.FC<DashboardLayoutProps> = ({title, subtitle}: DashboardLayoutProps) => {
   return (
-    <div className="min-h-screen bg-gray-50">
-      <Sidebar
-        isOpen={sidebarOpen}
-        onClose={() => setSidebarOpen(false)}
-      />
-
-      <div className="lg:pl-64">
-        <TopNav onMenuClick={() => setSidebarOpen(true)} />
-
-        <main className="p-6">
-          <Outlet />
-        </main>
+    <ResponsiveLayout
+        title={title}
+        subtitle={subtitle}
+        showSearch={true}
+        actions={
+          <Button>
+            Create Document
+          </Button>
+        }
+      >
+      <div className="bg-gray-50 flex">
+        <div className="flex-1 flex flex-col min-w-0">
+          <main className="flex-1">
+            <Outlet />
+          </main>
+        </div>
       </div>
-    </div>
+    </ResponsiveLayout>
   );
 };
 

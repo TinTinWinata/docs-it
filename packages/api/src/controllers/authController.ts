@@ -21,7 +21,12 @@ const registerSchema = Joi.object({
     .messages({
       'string.min': 'Password must be at least 8 characters long',
       'string.pattern.base': 'Password must contain at least one uppercase letter, one lowercase letter, and one number'
-    })
+    }),
+  plan: Joi.string().valid('free', 'pro').optional(),
+  profile: Joi.object({
+    firstName: Joi.string().max(50).optional(),
+    lastName: Joi.string().max(50).optional()
+  }).optional()
 });
 
 const loginSchema = Joi.object({

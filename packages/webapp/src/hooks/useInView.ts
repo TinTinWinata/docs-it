@@ -14,7 +14,7 @@ interface UseInViewOptions {
 
 export function useInView(options: UseInViewOptions = {}) {
   const [isInView, setIsInView] = useState(false);
-  const ref = useRef<HTMLElement | null>(null);
+  const ref = useRef<HTMLDivElement | null>(null);
 
   const {
     threshold = 0.1,

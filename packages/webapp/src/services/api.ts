@@ -154,7 +154,8 @@ class ApiService {
 
   // Dashboard
   async getDashboard(): Promise<DashboardData> {
-    return this.handleApiCall<DashboardData>('/users/me/dashboard');
+    const response = await this.handleApiCall<DashboardData>('/users/me/dashboard');
+    return response;
   }
 
   // Documents
@@ -202,56 +203,6 @@ class ApiService {
   // Analytics
   async getUsageAnalytics(): Promise<UsageAnalytics> {
     return this.handleApiCall<UsageAnalytics>('/users/me/analytics/usage');
-  }
-
-  // Folders
-  async getFolders(): Promise<ApiResponse<Folder[]>> {
-    return this.handleApiCall<ApiResponse<Folder[]>>('/folders');
-  }
-
-  async createFolder(folderData: CreateFolderRequest): Promise<Folder> {
-    return this.handleApiCall<Folder>('/folders', {
-      method: 'POST',
-      body: JSON.stringify(folderData),
-    });
-  }
-
-  async updateFolder(folderId: string, updates: Partial<Folder>): Promise<Folder> {
-    return this.handleApiCall<Folder>(`/folders/${folderId}`, {
-      method: 'PUT',
-      body: JSON.stringify(updates),
-    });
-  }
-
-  async deleteFolder(folderId: string): Promise<void> {
-    return this.handleApiCall<void>(`/folders/${folderId}`, {
-      method: 'DELETE',
-    });
-  }
-
-  // Tags
-  async getTags(): Promise<ApiResponse<Tag[]>> {
-    return this.handleApiCall<ApiResponse<Tag[]>>('/tags');
-  }
-
-  async createTag(tagData: CreateTagRequest): Promise<Tag> {
-    return this.handleApiCall<Tag>('/tags', {
-      method: 'POST',
-      body: JSON.stringify(tagData),
-    });
-  }
-
-  async updateTag(tagId: string, updates: Partial<Tag>): Promise<Tag> {
-    return this.handleApiCall<Tag>(`/tags/${tagId}`, {
-      method: 'PUT',
-      body: JSON.stringify(updates),
-    });
-  }
-
-  async deleteTag(tagId: string): Promise<void> {
-    return this.handleApiCall<void>(`/tags/${tagId}`, {
-      method: 'DELETE',
-    });
   }
 
   // Utility methods

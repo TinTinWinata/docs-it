@@ -6,10 +6,6 @@ import {
   FileText,
   Settings,
   BarChart3,
-  FolderOpen,
-  Tag,
-  Search,
-  Menu,
   X,
   ChevronDown,
   User,
@@ -56,29 +52,6 @@ const SidebarNavigation: React.FC<SidebarNavigationProps> = ({
       href: '/documents',
       icon: <FileText className="h-5 w-5" />,
       description: 'Manage your documents'
-    },
-    {
-      name: 'Organization',
-      href: '/organization',
-      icon: <FolderOpen className="h-5 w-5" />,
-      description: 'Folders and tags',
-      children: [
-        {
-          name: 'Folders',
-          href: '/organization/folders',
-          icon: <FolderOpen className="h-4 w-4" />
-        },
-        {
-          name: 'Tags',
-          href: '/organization/tags',
-          icon: <Tag className="h-4 w-4" />
-        },
-        {
-          name: 'Collections',
-          href: '/organization/collections',
-          icon: <Search className="h-4 w-4" />
-        }
-      ]
     },
     {
       name: 'Analytics',
@@ -191,7 +164,7 @@ const SidebarNavigation: React.FC<SidebarNavigationProps> = ({
               <div className="h-8 w-8 bg-blue-600 rounded-md flex items-center justify-center">
                 <FileText className="h-5 w-5 text-white" />
               </div>
-              <span className="ml-2 text-lg font-semibold text-gray-900">Docs.it</span>
+              <span className="ml-2 text-lg font-semibold text-gray-900">Docs-it</span>
             </div>
             <Button
               variant="ghost"
@@ -273,7 +246,7 @@ const SidebarNavigation: React.FC<SidebarNavigationProps> = ({
 
   // Desktop sidebar
   return (
-    <div className="hidden lg:flex lg:flex-shrink-0">
+    <div className="hidden lg:flex lg:flex-shrink-0 h-screen">
       <div className="w-64 flex flex-col">
         {/* Logo */}
         <div className="flex h-16 items-center px-4 border-b">
@@ -281,9 +254,10 @@ const SidebarNavigation: React.FC<SidebarNavigationProps> = ({
             <div className="h-8 w-8 bg-blue-600 rounded-md flex items-center justify-center">
               <FileText className="h-5 w-5 text-white" />
             </div>
-            <span className="ml-2 text-lg font-semibold text-gray-900">Docs.it</span>
+            <span className="ml-2 text-lg font-semibold text-gray-900">Docs-it</span>
           </div>
         </div>
+        
 
         {/* Navigation */}
         <div className="flex-1 flex flex-col overflow-y-auto pt-5 pb-4">

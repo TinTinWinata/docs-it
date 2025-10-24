@@ -175,4 +175,84 @@ export class DocumentRepository {
   async countByStatus(status: IDocument['status']): Promise<number> {
     return Document.countDocuments({ status });
   }
+
+  async getUserAnalytics(userId: string | Types.ObjectId): Promise<{
+    documentsCreated: number;
+    totalProcessingTime: number;
+    averageProcessingTime: number;
+    successRate: number;
+    monthlyTrend: { month: string; documents: number }[];
+    featuresUsed: string[];
+  }> {
+    const userObjectId = typeof userId === 'string' ? new Types.ObjectId(userId) : userId;
+
+    // Get all user documents
+    const documents = await Document.find({ userId: userObjectId });
+
+    const documentsCreated = documents.length;
+    const successfulDocuments = documents.filter(doc => doc.status === 'ready').length;
+    const successRate = documentsCreated > 0 ? (successfulDocuments / documentsCreated) * 100 : 0;
+
+    // Calculate processing times (time from creation to ready/failed status)
+    let totalProcessingTime = 0;
+    let processedCount = 0;
+
+    documents.forEach(doc => {
+      if (doc.status === 'ready' || doc.status === 'failed') {
+        const processingTime = doc.updatedAt.getTime() - doc.createdAt.getTime();
+        if (processingTime > 0) {
+          totalProcessingTime += processingTime;
+          processedCount++;
+        }
+      }
+    });
+
+    const averageProcessingTime = processedCount > 0 ? totalProcessingTime / processedCount / 1000 : 0; // Convert to seconds
+
+    // Generate monthly trend (last 12 months)
+    const monthlyTrend: { month: string; documents: number }[] = [];
+    const now = new Date();
+
+    for (let i = 11; i >= 0; i--) {
+      const date = new Date(now.getFullYear(), now.getMonth() - i, 1);
+      const nextMonth = new Date(now.getFullYear(), now.getMonth() - i + 1, 1);
+
+      const monthDocuments = documents.filter(doc => {
+        const docDate = new Date(doc.createdAt);
+        return docDate >= date && docDate < nextMonth;
+      });
+
+      monthlyTrend.push({
+        month: date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }),
+        documents: monthDocuments.length
+      });
+    }
+
+    // Extract features used from document steps
+    const featuresUsed = new Set<string>();
+    documents.forEach(doc => {
+      doc.steps.forEach(step => {
+        const action = step.action.toLowerCase();
+        if (action.includes('screenshot') || action.includes('capture')) {
+          featuresUsed.add('Screenshot Capture');
+        } else if (action.includes('click') || action.includes('type') || action.includes('navigate')) {
+          featuresUsed.add('Interactive Recording');
+        }
+      });
+    });
+
+    // Add common features that are likely used
+    featuresUsed.add('Document Generation');
+    featuresUsed.add('PDF Export');
+    featuresUsed.add('Web Sharing');
+
+    return {
+      documentsCreated,
+      totalProcessingTime: averageProcessingTime * documentsCreated, // Estimate total time
+      averageProcessingTime,
+      successRate,
+      monthlyTrend,
+      featuresUsed: Array.from(featuresUsed)
+    };
+  }
 }

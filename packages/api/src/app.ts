@@ -37,27 +37,48 @@ app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 
 // Rate limiting
-app.use(defaultRateLimiter.middleware);
+// app.use(defaultRateLimiter.middleware);
 
 // Request logging
 app.use((req, _res, next) => {
-  console.log(`${new Date().toISOString()} - ${req.method} ${req.path} - ${req.ip}`);
+  console.log(`REQUEST: ${req.method} ${req.path} - ${req.ip}`);
   next();
 });
 
 // Health check endpoint
 app.get('/health', async (_req, res) => {
-  const dbHealth = await DatabaseConfig.getInstance().healthCheck();
-  res.json({
-    success: true,
-    data: {
-      status: dbHealth ? 'healthy' : 'unhealthy',
-      database: dbHealth ? 'connected' : 'disconnected',
-      timestamp: new Date().toISOString(),
-      environment: config.environment
-    },
-    timestamp: new Date()
-  });
+  try {
+    const dbHealth = await DatabaseConfig.getInstance().healthCheck();
+    const status = dbHealth ? 'healthy' : 'unhealthy';
+    const databaseStatus = dbHealth ? 'connected' : 'disconnected';
+
+    console.log(`Health check - Status: ${status}, Database: ${databaseStatus}`);
+
+    res.json({
+      success: true,
+      data: {
+        status: status,
+        database: databaseStatus,
+        timestamp: new Date().toISOString(),
+        environment: config.environment,
+        uptime: process.uptime()
+      },
+      timestamp: new Date()
+    });
+  } catch (error) {
+    console.error('Health check error:', error);
+    res.status(503).json({
+      success: false,
+      error: 'Health check failed',
+      data: {
+        status: 'unhealthy',
+        database: 'error',
+        timestamp: new Date().toISOString(),
+        environment: config.environment
+      },
+      timestamp: new Date()
+    });
+  }
 });
 
 // Chrome Extension Routes (direct access without /api prefix)

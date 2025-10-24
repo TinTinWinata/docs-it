@@ -2,10 +2,12 @@ import React from 'react';
 import { useDashboard } from '../hooks/useApi';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
-import ResponsiveLayout from '../components/layout/ResponsiveLayout';
+import { FileText, CheckCircle, Clock, BarChart3 } from 'lucide-react';
 
 const DashboardPage: React.FC = () => {
   const { data: dashboard, loading, error } = useDashboard();
+
+  console.log('Dashboard : ', dashboard)
 
   if (loading) {
     return (
@@ -54,24 +56,14 @@ const DashboardPage: React.FC = () => {
   };
 
   return (
-    <ResponsiveLayout
-      title="Dashboard"
-      subtitle="Welcome back! Here's what's happening with your documents."
-      showSearch={true}
-      actions={
-        <Button>
-          Create Document
-        </Button>
-      }
-    >
-
+    <>
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
         <Card className="p-6">
           <div className="flex items-center">
             <div className="flex-shrink-0">
-              <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
-                <span className="text-white text-lg">📄</span>
+              <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                <FileText className="w-5 h-5 text-blue-600" />
               </div>
             </div>
             <div className="ml-4">
@@ -86,8 +78,8 @@ const DashboardPage: React.FC = () => {
         <Card className="p-6">
           <div className="flex items-center">
             <div className="flex-shrink-0">
-              <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
-                <span className="text-white text-lg">✅</span>
+              <div className="w-10 h-10 bg-green-50 rounded-lg flex items-center justify-center">
+                <CheckCircle className="w-5 h-5 text-green-600" />
               </div>
             </div>
             <div className="ml-4">
@@ -102,8 +94,8 @@ const DashboardPage: React.FC = () => {
         <Card className="p-6">
           <div className="flex items-center">
             <div className="flex-shrink-0">
-              <div className="w-8 h-8 bg-yellow-500 rounded-full flex items-center justify-center">
-                <span className="text-white text-lg">⚙️</span>
+              <div className="w-10 h-10 bg-amber-50 rounded-lg flex items-center justify-center">
+                <Clock className="w-5 h-5 text-amber-600" />
               </div>
             </div>
             <div className="ml-4">
@@ -118,8 +110,8 @@ const DashboardPage: React.FC = () => {
         <Card className="p-6">
           <div className="flex items-center">
             <div className="flex-shrink-0">
-              <div className="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center">
-                <span className="text-white text-lg">📊</span>
+              <div className="w-10 h-10 bg-red-50 rounded-lg flex items-center justify-center">
+                <BarChart3 className="w-5 h-5 text-red-600" />
               </div>
             </div>
             <div className="ml-4">
@@ -145,7 +137,9 @@ const DashboardPage: React.FC = () => {
 
             {dashboard.recentDocuments.length === 0 ? (
               <div className="text-center py-8">
-                <div className="text-gray-400 text-4xl mb-4">📄</div>
+                <div className="w-16 h-16 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                  <FileText className="w-8 h-8 text-gray-400" />
+                </div>
                 <p className="text-gray-600 mb-4">No documents yet</p>
                 <Button>Create Your First Document</Button>
               </div>
@@ -258,7 +252,7 @@ const DashboardPage: React.FC = () => {
           </Card>
         </div>
       </div>
-    </ResponsiveLayout>
+    </>
   );
 };
 

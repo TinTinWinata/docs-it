@@ -57,10 +57,10 @@ function LandingPage() {
       <ProductDemo />
 
       {/* Problem/Solution Section */}
-      <ProblemSolution />
+      {/* <ProblemSolution /> */}
 
       {/* Features Section */}
-      <Features />
+      {/* <Features /> */}
 
       {/* Social Proof Section */}
       <SocialProof />

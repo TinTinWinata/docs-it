@@ -40,7 +40,7 @@ const ResponsiveLayout: React.FC<ResponsiveLayoutProps> = ({
               <div className="h-8 w-8 bg-blue-600 rounded-md flex items-center justify-center">
                 <span className="text-white text-lg font-bold">D</span>
               </div>
-              <span className="ml-2 text-lg font-semibold text-gray-900">Docs.it</span>
+              <span className="ml-2 text-lg font-semibold text-gray-900">Docs-it</span>
             </div>
           </div>
 
@@ -91,9 +91,11 @@ const ResponsiveLayout: React.FC<ResponsiveLayoutProps> = ({
         {/* Desktop Sidebar */}
         <SidebarNavigation
           user={user ? {
-            name: user.name,
+            name: user.profile.firstName && user.profile.lastName
+              ? `${user.profile.firstName} ${user.profile.lastName}`
+              : user.email.split('@')[0],
             email: user.email,
-            avatar: user.avatar,
+            avatar: user.profile.avatar,
             plan: user.subscription?.plan
           } : undefined}
           onLogout={logout}
@@ -158,7 +160,7 @@ const ResponsiveLayout: React.FC<ResponsiveLayoutProps> = ({
           )}
 
           {/* Page Content */}
-          <main className="flex-1 overflow-y-auto">
+          <main className="overflow-y-scroll h-[calc(100vh-89px)]">
             <div className="px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
               {children}
             </div>

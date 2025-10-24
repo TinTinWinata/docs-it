@@ -15,10 +15,9 @@ import {
   AlertCircle,
   HelpCircle,
   Users,
-  Download,
   Star,
   Phone,
-  ArrowLeft
+  ArrowLeft,
 } from 'lucide-react';
 
 interface HelpArticle {
@@ -82,11 +81,11 @@ const HelpPage: React.FC = () => {
   const helpArticles: HelpArticle[] = [
     {
       id: 'getting-started',
-      title: 'Getting Started with Docs.it',
+      title: 'Getting Started with Docs-it',
       content: `
-# Getting Started with Docs.it
+# Getting Started with Docs-it
 
-Welcome to Docs.it! This guide will help you understand the basics of creating and managing your documentation.
+Welcome to Docs-it! This guide will help you understand the basics of creating and managing your documentation.
 
 ## Creating Your First Document
 
@@ -110,7 +109,6 @@ Welcome to Docs.it! This guide will help you understand the basics of creating a
 
 - Start with a clear title and description
 - Use consistent formatting throughout your document
-- Add relevant tags for better organization
 - Review and update documents regularly
 - Use the preview feature to ensure everything looks correct
       `,
@@ -120,55 +118,6 @@ Welcome to Docs.it! This guide will help you understand the basics of creating a
       estimatedReadTime: 5,
       lastUpdated: '2024-01-15',
       featured: true
-    },
-    {
-      id: 'document-organization',
-      title: 'Organizing Your Documents',
-      content: `
-# Document Organization
-
-Learn how to effectively organize your documents using folders, tags, and collections.
-
-## Using Folders
-
-Folders help you group related documents together:
-
-1. **Create Folders**: Navigate to the Organization section and click "New Folder"
-2. **Nest Folders**: Create subfolders for better hierarchy
-3. **Move Documents**: Drag and drop documents into folders
-4. **Share Folders**: Share entire folders with team members
-
-## Tag Management
-
-Tags provide flexible categorization:
-
-- **Create Tags**: Define custom tags for your workflow
-- **Apply Tags**: Add multiple tags to each document
-- **Filter by Tags**: Quickly find documents using tag filters
-- **Smart Tags**: Use AI-suggested tags based on content
-
-## Collections
-
-Collections group documents dynamically:
-
-- **Manual Collections**: Hand-pick documents for specific purposes
-- **Smart Collections**: Automatically group based on criteria
-- **Dynamic Collections**: Update automatically as documents change
-
-## Bulk Operations
-
-Save time with bulk actions:
-
-- Select multiple documents using checkboxes
-- Apply tags, move to folders, or delete in bulk
-- Export multiple documents at once
-      `,
-      category: 'organization',
-      tags: ['folders', 'tags', 'collections', 'organization'],
-      difficulty: 'intermediate',
-      estimatedReadTime: 8,
-      lastUpdated: '2024-01-12',
-      featured: false
     },
     {
       id: 'analytics-usage',
@@ -224,8 +173,8 @@ Create custom analytics dashboards:
   const videoTutorials: VideoTutorial[] = [
     {
       id: 'intro-tutorial',
-      title: 'Docs.it Overview (5 min)',
-      description: 'Quick introduction to Docs.it features and capabilities',
+      title: 'Docs-it Overview (5 min)',
+      description: 'Quick introduction to Docs-it features and capabilities',
       duration: '5:23',
       thumbnail: '/api/placeholder/320/180',
       category: 'getting-started',
@@ -300,7 +249,6 @@ Create custom analytics dashboards:
   const categories = [
     'all',
     'getting-started',
-    'organization',
     'analytics',
     'account',
     'billing',
@@ -366,17 +314,11 @@ Create custom analytics dashboards:
 
   if (selectedArticle) {
     return (
-      <ResponsiveLayout
-        title={selectedArticle.title}
-        subtitle="Help Documentation"
-        showSearch={false}
-        actions={
+      <>
           <Button variant="outline" onClick={() => setSelectedArticle(null)}>
             <ArrowLeft className="h-4 w-4 mr-2" />
             Back to Help
           </Button>
-        }
-      >
         <div className="max-w-4xl mx-auto">
           <Card className="p-8">
             <div className="mb-6">
@@ -428,22 +370,12 @@ Create custom analytics dashboards:
             )}
           </Card>
         </div>
-      </ResponsiveLayout>
+      </>
     );
   }
 
   return (
-    <ResponsiveLayout
-      title="Help & Support"
-      subtitle="Find answers, tutorials, and get assistance"
-      showSearch={true}
-      actions={
-        <Button variant="outline">
-          <Download className="h-4 w-4 mr-2" />
-          Download Guide
-        </Button>
-      }
-    >
+    <>
       {/* Search and Filter */}
       <div className="mb-8">
         <div className="flex flex-col md:flex-row gap-4 mb-6">
@@ -756,7 +688,7 @@ Create custom analytics dashboards:
                     <Mail className="h-5 w-5 text-gray-400" />
                     <div>
                       <p className="font-medium">Email Support</p>
-                      <p className="text-sm text-gray-600">support@docs.it</p>
+                      <p className="text-sm text-gray-600">support@Docs-it</p>
                     </div>
                   </div>
 
@@ -792,7 +724,7 @@ Create custom analytics dashboards:
           </div>
         )}
       </div>
-    </ResponsiveLayout>
+    </>
   );
 };
 

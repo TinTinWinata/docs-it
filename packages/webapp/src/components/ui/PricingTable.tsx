@@ -36,7 +36,7 @@ const PricingTable: React.FC<PricingTableProps> = ({ className = '' }) => {
         'Chrome extension included',
       ],
       ctaText: 'Get Started Free',
-      ctaHref: '/signup/free',
+      ctaHref: '/signup?plan=free',
     },
     {
       name: 'Pro',
@@ -55,7 +55,7 @@ const PricingTable: React.FC<PricingTableProps> = ({ className = '' }) => {
       highlighted: true,
       badge: 'Most Popular',
       ctaText: 'Start Free Trial',
-      ctaHref: '/signup/pro',
+      ctaHref: '/signup?plan=pro',
     },
   ];
 

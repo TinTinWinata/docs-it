@@ -1,12 +1,14 @@
 import { Router } from 'express';
 import { UserRepository } from '../repositories';
+import { DocumentRepository } from '../repositories/DocumentRepository';
 import { AuthService } from '../services/AuthService';
 import { authenticateToken, asyncHandler, validate } from '../middleware';
-import { AuthenticatedRequest, UpdateUserProfileRequest, UpdateUserSettingsRequest, ChangePasswordRequest, DashboardData, PaginationOptions } from '../types';
+import { AuthenticatedRequest, UpdateUserProfileRequest, UpdateUserSettingsRequest, ChangePasswordRequest, DashboardData, UsageAnalytics } from '../types';
 import Joi from 'joi';
 
 const router: Router = Router();
 const userRepo = new UserRepository();
+const documentRepo = new DocumentRepository();
 const authService = new AuthService();
 
 // Validation schemas
@@ -137,7 +139,32 @@ router.put('/me', authenticateToken, validate(updateProfileSchema), asyncHandler
 // Update user settings
 router.put('/me/settings', authenticateToken, validate(updateSettingsSchema), asyncHandler(async (req: AuthenticatedRequest, res: any) => {
   const settingsData: UpdateUserSettingsRequest = req.body;
-  const user = await userRepo.updateSettings(req.user.id, settingsData);
+
+  // Get current user settings to merge with partial updates
+  const currentUser = await userRepo.findById(req.user.id);
+  if (!currentUser) {
+    res.status(404).json({
+      success: false,
+      message: 'User not found',
+      timestamp: new Date()
+    });
+    return;
+  }
+
+  // Merge settings data with current settings
+  const mergedSettings = {
+    ...currentUser.settings,
+    ...(settingsData.notifications !== undefined && { notifications: settingsData.notifications }),
+    ...(settingsData.emailPreferences && {
+      emailPreferences: {
+        newsletter: settingsData.emailPreferences.newsletter ?? currentUser.settings.emailPreferences.newsletter,
+        updates: settingsData.emailPreferences.updates ?? currentUser.settings.emailPreferences.updates,
+        marketing: settingsData.emailPreferences.marketing ?? currentUser.settings.emailPreferences.marketing
+      }
+    })
+  };
+
+  const user = await userRepo.updateSettings(req.user.id, mergedSettings);
 
   if (!user) {
     res.status(404).json({
@@ -215,6 +242,28 @@ router.get('/me/documents', authenticateToken, asyncHandler(async (req: Authenti
   res.json({
     success: true,
     data: result,
+    timestamp: new Date()
+  });
+}));
+
+// Get user analytics
+router.get('/me/analytics/usage', authenticateToken, asyncHandler(async (req: AuthenticatedRequest, res: any) => {
+  const user = await userRepo.findById(req.user.id);
+
+  if (!user) {
+    res.status(404).json({
+      success: false,
+      message: 'User not found',
+      timestamp: new Date()
+    });
+    return;
+  }
+
+  const analytics: UsageAnalytics = await documentRepo.getUserAnalytics(req.user.id);
+
+  res.json({
+    success: true,
+    data: analytics,
     timestamp: new Date()
   });
 }));

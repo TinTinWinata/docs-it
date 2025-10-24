@@ -29,10 +29,27 @@ export class RateLimiter {
 
   private async initializeRedis(): Promise<void> {
     try {
-      this.redisClient = createClient({ url: config.redis.url });
+      this.redisClient = createClient({
+        url: config.redis.url,
+        socket: {
+          connectTimeout: 5000
+        }
+      });
+
+      // Set up error handling
+      this.redisClient.on('error', (error: Error) => {
+        console.error('Redis connection error:', error);
+        this.redisClient = null;
+      });
+
+      this.redisClient.on('connect', () => {
+        console.log('Redis connected for rate limiting');
+      });
+
       await this.redisClient.connect();
     } catch (error) {
       console.error('Failed to connect to Redis for rate limiting:', error);
+      this.redisClient = null;
     }
   }
 
@@ -57,6 +74,7 @@ export class RateLimiter {
     try {
       if (!this.redisClient) {
         // Skip rate limiting if Redis is not available
+        console.log('Redis not available, skipping rate limiting');
         next();
         return;
       }
@@ -90,6 +108,7 @@ export class RateLimiter {
       next();
     } catch (error) {
       console.error('Rate limiting error:', error);
+      // Continue without rate limiting if there's an error
       next();
     }
   };

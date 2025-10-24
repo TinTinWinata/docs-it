@@ -1237,7 +1237,8 @@ class DocumentGenerator {
 
   async loadUserPreferences() {
     try {
-      const preferences = await storage.get('document_generation_preferences');
+      const storageInstance = (typeof window !== 'undefined' && window.storage) ? window.storage : storage;
+      const preferences = await storageInstance.get('document_generation_preferences');
       if (preferences) {
         Object.assign(this.generationSettings, preferences);
       }
@@ -1249,7 +1250,8 @@ class DocumentGenerator {
   updateSettings(settings) {
     Object.assign(this.generationSettings, settings);
     // Save preferences
-    storage.set('document_generation_preferences', this.generationSettings);
+    const storageInstance = (typeof window !== 'undefined' && window.storage) ? window.storage : storage;
+    storageInstance.set('document_generation_preferences', this.generationSettings);
   }
 
   getTemplates() {
@@ -1468,4 +1470,10 @@ class DocumentGenerator {
   }
 }
 
+// Export for build process
 export default DocumentGenerator;
+
+// Make DocumentGenerator available globally at runtime
+if (typeof window !== 'undefined') {
+  window.DocumentGenerator = DocumentGenerator;
+}

@@ -8,7 +8,11 @@ export class UserRepository {
     const user = new User({
       email: userData.email,
       passwordHash: userData.password,
-      profile: userData.profile
+      profile: userData.profile,
+      subscription: {
+        plan: userData.plan || 'free',
+        status: 'active'
+      }
     });
     await user.save();
     return user.toObject() as IUser;

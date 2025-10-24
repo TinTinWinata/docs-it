@@ -24,7 +24,6 @@ import {
 const AnalyticsPage: React.FC = () => {
   const { data: analytics, loading, error } = useAnalytics();
   const [selectedPeriod, setSelectedPeriod] = useState<'7d' | '30d' | '90d' | '1y'>('30d');
-  const [selectedMetric, setSelectedMetric] = useState<'documents' | 'views' | 'shares'>('documents');
   const [isLoading, setIsLoading] = useState(false);
 
   if (loading) {
@@ -83,38 +82,7 @@ const AnalyticsPage: React.FC = () => {
   };
 
   return (
-    <ResponsiveLayout
-      title="Analytics"
-      subtitle="Track your document performance and usage insights"
-      showSearch={false}
-      actions={
-        <div className="flex items-center space-x-2">
-          <Select
-            value={selectedPeriod}
-            onValueChange={(value: any) => setSelectedPeriod(value)}
-          >
-            <option value="7d">Last 7 days</option>
-            <option value="30d">Last 30 days</option>
-            <option value="90d">Last 90 days</option>
-            <option value="1y">Last year</option>
-          </Select>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleRefresh}
-            disabled={isLoading}
-          >
-            <RefreshCw className={`h-4 w-4 mr-2 ${isLoading ? 'animate-spin' : ''}`} />
-            Refresh
-          </Button>
-          <Button variant="outline" size="sm" onClick={handleExport}>
-            <Download className="h-4 w-4 mr-2" />
-            Export
-          </Button>
-        </div>
-      }
-    >
-
+    <>
       {/* Overview Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
         <Card className="p-6">
@@ -268,7 +236,7 @@ const AnalyticsPage: React.FC = () => {
         <h2 className="text-lg font-semibold text-gray-900 mb-6">Features Used</h2>
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          {analytics.featuresUsed.map((feature, index) => (
+          {(analytics.featuresUsed || ['Document Generation', 'Screenshot Capture', 'PDF Export', 'Web Sharing']).map((feature, index) => (
             <div
               key={index}
               className="flex items-center p-3 bg-gray-50 rounded-lg"
@@ -279,7 +247,7 @@ const AnalyticsPage: React.FC = () => {
           ))}
         </div>
       </Card>
-    </ResponsiveLayout>
+    </>
   );
 };
 

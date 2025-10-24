@@ -2,7 +2,7 @@ import React, { useState, useCallback } from 'react';
 import { Tag } from '../../types';
 import { Button } from '../ui/Button';
 import { Input } from '../ui/Input';
-import { X, Plus, Hash } from 'lucide-react';
+import { X, Plus, Hash, Edit } from 'lucide-react';
 
 interface TagsManagerProps {
   tags: Tag[];

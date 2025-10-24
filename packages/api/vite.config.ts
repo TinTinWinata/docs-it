@@ -16,9 +16,9 @@ export default defineConfig({
     },
     rollupOptions: {
       external: [
-        'express', 
-        'cors', 
-        'helmet', 
+        'express',
+        'cors',
+        'helmet',
         'docs-it-shared',
         // Node.js built-in modules
         'path',
@@ -72,9 +72,6 @@ export default defineConfig({
       },
     },
     target: 'node18',
-    minify: false, // Disable minification to avoid bundling issues
-  },
-  server: {
-    port: 3001,
+    minify: false,
   },
 });

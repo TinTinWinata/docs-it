@@ -19,6 +19,7 @@ export interface CreateUserRequest {
     firstName?: string;
     lastName?: string;
   };
+  plan?: 'free' | 'pro';
 }
 
 export interface LoginRequest {
@@ -141,6 +142,18 @@ export interface DashboardData {
     status: string;
     currentPeriodEnd?: Date;
   };
+}
+
+export interface UsageAnalytics {
+  documentsCreated: number;
+  totalProcessingTime: number;
+  averageProcessingTime: number;
+  successRate: number;
+  monthlyTrend: {
+    month: string;
+    documents: number;
+  }[];
+  featuresUsed: string[];
 }
 
 export interface AppConfig {

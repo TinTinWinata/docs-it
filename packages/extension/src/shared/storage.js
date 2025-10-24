@@ -1,6 +1,12 @@
 import { STORAGE_KEYS } from './constants.js';
 
 class StorageManager {
+  // Helper to get STORAGE_KEYS (for runtime compatibility)
+  getStorageKeys() {
+    return (typeof window !== 'undefined' && window.DocsItConstants)
+      ? window.DocsItConstants.STORAGE_KEYS
+      : STORAGE_KEYS;
+  }
   // Chrome storage wrapper with async/await support
   async get(key) {
     return new Promise((resolve) => {
@@ -61,19 +67,22 @@ class StorageManager {
 
   // Settings management
   async getSettings() {
-    const settings = await this.get(STORAGE_KEYS.SETTINGS);
+    const storageKeys = this.getStorageKeys();
+    const settings = await this.get(storageKeys.SETTINGS);
     return { ...this.getDefaultSettings(), ...settings };
   }
 
   async updateSettings(updates) {
     const currentSettings = await this.getSettings();
     const newSettings = { ...currentSettings, ...updates };
-    await this.set(STORAGE_KEYS.SETTINGS, newSettings);
+    const storageKeys = this.getStorageKeys();
+    await this.set(storageKeys.SETTINGS, newSettings);
     return newSettings;
   }
 
   async resetSettings() {
-    await this.set(STORAGE_KEYS.SETTINGS, this.getDefaultSettings());
+    const storageKeys = this.getStorageKeys();
+    await this.set(storageKeys.SETTINGS, this.getDefaultSettings());
     return this.getDefaultSettings();
   }
 
@@ -90,27 +99,31 @@ class StorageManager {
 
   // Authentication helpers
   async isAuthenticated() {
-    const token = await this.get(STORAGE_KEYS.AUTH_TOKEN);
-    const user = await this.get(STORAGE_KEYS.USER_DATA);
+    const storageKeys = this.getStorageKeys();
+    const token = await this.get(storageKeys.AUTH_TOKEN);
+    const user = await this.get(storageKeys.USER_DATA);
     return !!(token && user);
   }
 
   async getAuthHeaders() {
-    const token = await this.get(STORAGE_KEYS.AUTH_TOKEN);
+    const storageKeys = this.getStorageKeys();
+    const token = await this.get(storageKeys.AUTH_TOKEN);
     return token ? { Authorization: `Bearer ${token}` } : {};
   }
 
   async clearAuth() {
+    const storageKeys = this.getStorageKeys();
     await Promise.all([
-      this.remove(STORAGE_KEYS.AUTH_TOKEN),
-      this.remove(STORAGE_KEYS.REFRESH_TOKEN),
-      this.remove(STORAGE_KEYS.USER_DATA)
+      this.remove(storageKeys.AUTH_TOKEN),
+      this.remove(storageKeys.REFRESH_TOKEN),
+      this.remove(storageKeys.USER_DATA)
     ]);
   }
 
   // Recording state management
   async getRecordingState() {
-    return await this.get(STORAGE_KEYS.RECORDING_STATE) || {
+    const storageKeys = this.getStorageKeys();
+    return await this.get(storageKeys.RECORDING_STATE) || {
       isRecording: false,
       startTime: null,
       tabId: null,
@@ -121,12 +134,14 @@ class StorageManager {
   async updateRecordingState(updates) {
     const currentState = await this.getRecordingState();
     const newState = { ...currentState, ...updates };
-    await this.set(STORAGE_KEYS.RECORDING_STATE, newState);
+    const storageKeys = this.getStorageKeys();
+    await this.set(storageKeys.RECORDING_STATE, newState);
     return newState;
   }
 
   async clearRecordingState() {
-    await this.remove(STORAGE_KEYS.RECORDING_STATE);
+    const storageKeys = this.getStorageKeys();
+    await this.remove(storageKeys.RECORDING_STATE);
   }
 
   // Data validation helpers
@@ -206,7 +221,8 @@ class StorageManager {
     // Example: Rename old keys
     const oldUserData = await this.get('user_data');
     if (oldUserData) {
-      await this.set(STORAGE_KEYS.USER_DATA, oldUserData);
+      const storageKeys = this.getStorageKeys();
+      await this.set(storageKeys.USER_DATA, oldUserData);
       await this.remove('user_data');
     }
   }
@@ -236,5 +252,15 @@ class StorageManager {
   }
 }
 
-export const storage = new StorageManager();
+// Create storage instance
+const storage = new StorageManager();
+
+// Export for build process (ES6 modules)
+export { StorageManager, storage };
 export default StorageManager;
+
+// Make StorageManager and storage instance available globally at runtime
+if (typeof window !== 'undefined') {
+  window.StorageManager = StorageManager;
+  window.storage = storage;
+}

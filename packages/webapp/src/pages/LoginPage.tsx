@@ -22,7 +22,7 @@ const LoginPage: React.FC = () => {
     setError('');
 
     try {
-      await login(email, password);
+      await login({ email, password });
       navigate('/dashboard');
     } catch (err) {
       setError('Invalid email or password');
@@ -69,7 +69,7 @@ const LoginPage: React.FC = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="pl-10"
+                  className="pl-10 w-full"
                   placeholder="Enter your email"
                 />
               </div>
@@ -87,7 +87,7 @@ const LoginPage: React.FC = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
-                  className="pl-10 pr-10"
+                  className="pl-10 pr-10 w-full"
                   placeholder="Enter your password"
                 />
                 <button

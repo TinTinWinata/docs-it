@@ -94,17 +94,3 @@ export function useAnalytics() {
     enabled: apiService.isAuthenticated(),
   });
 }
-
-// Hook for folders
-export function useFolders() {
-  return useApi(() => apiService.getFolders(), {
-    enabled: apiService.isAuthenticated(),
-  });
-}
-
-// Hook for tags
-export function useTags() {
-  return useApi(() => apiService.getTags(), {
-    enabled: apiService.isAuthenticated(),
-  });
-}

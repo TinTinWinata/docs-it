@@ -8,31 +8,30 @@ import AnalyticsPage from '../pages/AnalyticsPage';
 import SettingsPage from '../pages/SettingsPage';
 import HelpPage from '../pages/HelpPage';
 import LoginPage from '../pages/LoginPage';
+import SignUpPage from '../pages/SignUpPage';
 import LandingPage from '../pages/LandingPage';
 
 const AppRouter: React.FC = () => {
-  // For now, we'll assume the user is authenticated
-  // In a real app, you'd check authentication state
-
   return (
     <AuthProvider>
       <BrowserRouter>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/signup" element={<SignUpPage />} />
           <Route path="/" element={<LandingPage />} />
-          <Route path="/dashboard" element={<DashboardLayout />}>
+          <Route path="/dashboard" element={<DashboardLayout title='Dashboard' subtitle="Welcome back! Here's what's happening with your documents." />}>
             <Route index element={<DashboardPage />} />
           </Route>
-          <Route path="/documents" element={<DashboardLayout />}>
+          <Route path="/documents" element={<DashboardLayout title='Documents' subtitle="Manage your documents" />}>
             <Route index element={<DocumentsPage />} />
           </Route>
-          <Route path="/analytics" element={<DashboardLayout />}>
+          <Route path="/analytics" element={<DashboardLayout title='Analytics' subtitle="Usage insights and reports" />}>
             <Route index element={<AnalyticsPage />} />
           </Route>
-          <Route path="/settings" element={<DashboardLayout />}>
+          <Route path="/settings" element={<DashboardLayout title='Settings' subtitle="Account preferences" />}>
             <Route index element={<SettingsPage />} />
           </Route>
-          <Route path="/help" element={<DashboardLayout />}>
+          <Route path="/help" element={<DashboardLayout title='Help & Support' subtitle="Get help and support" />}>
             <Route index element={<HelpPage />} />
           </Route>
           <Route path="*" element={<Navigate to="/dashboard" replace />} />

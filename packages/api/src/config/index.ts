@@ -21,11 +21,11 @@ class ConfigService {
 
   private loadConfig(): AppConfig {
     return {
-      port: parseInt(process.env.PORT || '3000', 10),
+      port: parseInt(process.env.API_PORT || process.env.PORT || '8000', 10),
       environment: (process.env.NODE_ENV as AppConfig['environment']) || 'development',
       database: {
         uri: process.env.MONGODB_URI || 'mongodb://localhost:27017/docs-it',
-        options: {
+        options: { 
           maxPoolSize: parseInt(process.env.DB_MAX_POOL_SIZE || '10', 10),
           serverSelectionTimeoutMS: parseInt(process.env.DB_SERVER_SELECTION_TIMEOUT || '5000', 10),
           socketTimeoutMS: parseInt(process.env.DB_SOCKET_TIMEOUT || '45000', 10),
