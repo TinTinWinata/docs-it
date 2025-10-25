@@ -112,7 +112,7 @@
 > - Regular security updates and audits
 
 ### Screenshots Required
-1. **Main Interface**: Extension popup showing recording controls
+1. **Main Interface**: Extension side panel showing recording controls
 2. **Recording in Action**: Screenshot of recording indicator on a webpage
 3. **Generated Documentation**: Example of generated documentation
 4. **Settings Interface**: Options page showing configuration options

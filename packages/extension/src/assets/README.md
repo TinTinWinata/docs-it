@@ -45,7 +45,6 @@ node generate-icons.js
 
 The extension also uses:
 - Welcome page (`../welcome.html`)
-- Popup interface (`../popup/`)
 - Options page (`../options/`)
 
 ### Chrome Web Store Requirements

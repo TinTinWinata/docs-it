@@ -263,7 +263,7 @@ graph TB
 **Key Interfaces:**
 - Content script DOM interaction API
 - Background service worker API
-- Extension popup UI
+- Extension side panel UI
 - Screenshot capture interface
 - Recording control interface
 
@@ -352,7 +352,7 @@ graph TB
     subgraph "Chrome Extension"
         CS[Content Script]
         SW[Service Worker]
-        PU[Popup UI]
+        SP[Side Panel UI]
     end
 
     subgraph "API Gateway"
@@ -1175,10 +1175,10 @@ docs-it/
 │   │   │   │   ├── api-client.ts
 │   │   │   │   ├── auth.ts
 │   │   │   │   └── message-handlers.ts
-│   │   │   ├── popup/          # Extension popup
-│   │   │   │   ├── popup.html
-│   │   │   │   ├── popup.ts
-│   │   │   │   └── popup.css
+│   │   │   ├── sidepanel/      # Extension side panel
+│   │   │   │   ├── sidepanel.html
+│   │   │   │   ├── sidepanel.ts
+│   │   │   │   └── sidepanel.css
 │   │   │   ├── shared/         # Shared utilities
 │   │   │   │   ├── types.ts
 │   │   │   │   ├── utils.ts

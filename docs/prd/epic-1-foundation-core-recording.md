@@ -43,7 +43,7 @@ This epic establishes the complete technical infrastructure while delivering the
 
 **Acceptance Criteria:**
 1. Chrome Manifest V3 configuration with proper permissions
-2. Extension popup with basic UI and branding
+2. Extension side panel with basic UI and branding
 3. Content script setup for DOM interaction
 4. Background service worker for API communication
 5. Extension icons and branding assets

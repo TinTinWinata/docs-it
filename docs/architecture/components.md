@@ -7,7 +7,7 @@
 **Key Interfaces:**
 - Content script DOM interaction API
 - Background service worker API
-- Extension popup UI
+- Extension side panel UI
 - Screenshot capture interface
 - Recording control interface
 
@@ -96,7 +96,7 @@ graph TB
     subgraph "Chrome Extension"
         CS[Content Script]
         SW[Service Worker]
-        PU[Popup UI]
+        SP[Side Panel UI]
     end
 
     subgraph "API Gateway"

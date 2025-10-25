@@ -6,7 +6,7 @@ Create a comprehensive UX design system for docs-it implementing the modern, aut
 
 1. **Typography System:** Bureau Grot for headers/titles + Inter for body text with proper hierarchy
 2. **Color Palette:** Clean white theme with professional blue accents (#0066CC) and subtle grays
-3. **Design Components:** Chrome extension popup, recording interface, document editor, and web dashboard
+3. **Design Components:** Chrome extension side panel, recording interface, document editor, and web dashboard
 4. **Visual Design:** Glassmorphism effects, smooth animations, and modern UI patterns inspired by paraform.com and incident.io
 5. **Accessibility:** WCAG AA compliance with high contrast and keyboard navigation
 6. **Mobile Responsive:** Mobile-optimized design for document viewing and sharing

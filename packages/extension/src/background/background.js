@@ -76,6 +76,9 @@ class BackgroundService {
         case 'GET_RECORDING_STATE':
           this.handleGetRecordingState(message, sender, sendResponse);
           break;
+        case 'OPEN_SIDE_PANEL':
+          this.handleOpenSidePanel(message, sender, sendResponse);
+          break;
         default:
           console.warn('Unknown message type:', message.type);
           sendResponse({ success: false, error: 'Unknown message type' });
@@ -110,6 +113,20 @@ class BackgroundService {
 
     chrome.runtime.onInstalled.addListener((details) => {
       this.handleInstall(details);
+    });
+
+    // Handle extension icon click
+    chrome.action?.onClicked.addListener(async (tab) => {
+      try {
+        // Check if Side Panel API is available
+        if (chrome.sidePanel) {
+          await chrome.sidePanel.open({ windowId: tab.windowId });
+        } else {
+          console.error('Side Panel API not available - extension cannot function without side panel support');
+        }
+      } catch (error) {
+        console.error('Error opening side panel:', error);
+      }
     });
   }
 
@@ -173,6 +190,17 @@ class BackgroundService {
         // Continue with local recording
       }
 
+      try {
+        await chrome.tabs.sendMessage(tabId, {
+          type: MESSAGE_TYPES.START_RECORDING,
+          sessionId: sessionId,
+          url: url
+        });
+        console.log('Started recording session:', sessionId);
+      } catch (contentError) {
+        console.warn('Failed to start content script recording:', contentError);
+      }
+
       sendResponse({ success: true, sessionId });
     } catch (error) {
       console.error('Error starting recording:', error);
@@ -196,6 +224,16 @@ class BackgroundService {
         return;
       }
 
+      // Send STOP_RECORDING to content script first
+      try {
+        await chrome.tabs.sendMessage(tabId, {
+          type: MESSAGE_TYPES.STOP_RECORDING,
+          sessionId: sessionId
+        });
+      } catch (contentError) {
+        console.warn('Failed to stop content script recording:', contentError);
+      }
+
       // Stop recording on server
       if (session.recordingId) {
         try {
@@ -216,6 +254,7 @@ class BackgroundService {
       this.recordingSessions.delete(sessionId);
       this.activeTabs.delete(tabId);
 
+      console.log('Stopped recording session:', sessionId);
       sendResponse({ success: true, sessionId });
     } catch (error) {
       console.error('Error stopping recording:', error);
@@ -610,6 +649,24 @@ class BackgroundService {
 
   generateScreenshotId() {
     return `screenshot_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+  }
+
+  async handleOpenSidePanel(message, sender, sendResponse) {
+    try {
+      // Check if Side Panel API is available
+      if (!chrome.sidePanel) {
+        console.error('Side Panel API not available - extension cannot function without side panel support');
+        sendResponse({ success: false, error: 'Side Panel API not available' });
+        return;
+      }
+
+      // Open the side panel
+      await chrome.sidePanel.open({ windowId: message.windowId });
+      sendResponse({ success: true });
+    } catch (error) {
+      console.error('Error opening side panel:', error);
+      sendResponse({ success: false, error: error.message });
+    }
   }
 }
 

@@ -39,7 +39,7 @@ docs-it will deliver a clean, minimalist design inspired by paraform.com and inc
 
 ## Core Screens and Views
 
-**Extension Popup:**
+**Extension Side Panel:**
 - Clean white background with subtle borders
 - Bureau Grot for document titles in recent items list
 - Inter for UI controls and body text

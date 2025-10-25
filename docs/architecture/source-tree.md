@@ -63,10 +63,10 @@ docs-it/
 │   │   │   │   ├── api-client.ts
 │   │   │   │   ├── auth.ts
 │   │   │   │   └── message-handlers.ts
-│   │   │   ├── popup/          # Extension popup
-│   │   │   │   ├── popup.html
-│   │   │   │   ├── popup.ts
-│   │   │   │   └── popup.css
+│   │   │   ├── sidepanel/      # Extension side panel
+│   │   │   │   ├── sidepanel.html
+│   │   │   │   ├── sidepanel.ts
+│   │   │   │   └── sidepanel.css
 │   │   │   ├── shared/         # Shared utilities
 │   │   │   │   ├── types.ts
 │   │   │   │   ├── utils.ts

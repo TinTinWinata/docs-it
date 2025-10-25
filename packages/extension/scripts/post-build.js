@@ -75,8 +75,8 @@ if (existsSync(contentSrc)) {
   }
 }
 
-// 3. Copy HTML and CSS files for popup and options
-const uiComponents = ['popup', 'options'];
+// 3. Copy HTML and CSS files for options and sidepanel
+const uiComponents = ['options', 'sidepanel'];
 for (const component of uiComponents) {
   const componentSrc = resolve(srcDir, component);
   const componentDist = resolve(distDir, component);

@@ -96,7 +96,7 @@ docs-it will deliver a clean, minimalist design inspired by paraform.com and inc
 
 ### Core Screens and Views
 
-**Extension Popup:**
+**Extension Side Panel:**
 - Clean white background with subtle borders
 - Bureau Grot for document titles in recent items list
 - Inter for UI controls and body text
@@ -654,7 +654,7 @@ This epic establishes the complete technical infrastructure while delivering the
 
 **Acceptance Criteria:**
 1. Chrome Manifest V3 configuration with proper permissions
-2. Extension popup with basic UI and branding
+2. Extension side panel with basic UI and branding
 3. Content script setup for DOM interaction
 4. Background service worker for API communication
 5. Extension icons and branding assets
@@ -1245,7 +1245,7 @@ Create a comprehensive UX design system for docs-it implementing the modern, aut
 
 1. **Typography System:** Bureau Grot for headers/titles + Inter for body text with proper hierarchy
 2. **Color Palette:** Clean white theme with professional blue accents (#0066CC) and subtle grays
-3. **Design Components:** Chrome extension popup, recording interface, document editor, and web dashboard
+3. **Design Components:** Chrome extension side panel, recording interface, document editor, and web dashboard
 4. **Visual Design:** Glassmorphism effects, smooth animations, and modern UI patterns inspired by paraform.com and incident.io
 5. **Accessibility:** WCAG AA compliance with high contrast and keyboard navigation
 6. **Mobile Responsive:** Mobile-optimized design for document viewing and sharing

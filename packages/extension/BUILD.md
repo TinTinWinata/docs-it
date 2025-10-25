@@ -86,10 +86,6 @@ dist/
 ├── manifest.json
 ├── background.js
 ├── content.js
-├── popup/
-│   ├── popup.html
-│   ├── popup.css
-│   └── popup.js
 ├── options/
 │   ├── options.html
 │   ├── options.css

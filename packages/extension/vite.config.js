@@ -8,21 +8,29 @@ export default defineConfig({
       input: {
         background: resolve(__dirname, 'src/background/background.js'),
         content: resolve(__dirname, 'src/content/content.js'),
-        popup: resolve(__dirname, 'src/popup/popup.html'),
         options: resolve(__dirname, 'src/options/options.html'),
-        welcome: resolve(__dirname, 'src/welcome.html')
+        welcome: resolve(__dirname, 'src/welcome.html'),
+        sidepanel: resolve(__dirname, 'src/sidepanel/sidepanel.html')
       },
       output: {
         entryFileNames: (chunkInfo) => {
           if (chunkInfo.name === 'background') return 'background/background.js';
           if (chunkInfo.name === 'content') return 'content/content.js';
-          if (chunkInfo.name === 'popup') return 'popup/popup.js';
           if (chunkInfo.name === 'options') return 'options/options.js';
+          if (chunkInfo.name === 'sidepanel') return 'sidepanel/sidepanel.js';
           if (chunkInfo.name === 'welcome') return 'welcome.js';
           return '[name].js';
         },
         chunkFileNames: 'assets/[name]-[hash].js',
-        assetFileNames: 'assets/[name]-[hash].[ext]'
+        assetFileNames: (assetInfo) => {
+          const info = assetInfo.name.split('.');
+          let extType = assetInfo.name.split('.').pop();
+          if (extType === 'css') {
+            if (info.includes('sidepanel')) return 'sidepanel/sidepanel.css';
+            if (info.includes('options')) return 'options/options.css';
+          }
+          return 'assets/[name]-[hash].[ext]';
+        }
       }
     },
     assetsInlineLimit: 4096,

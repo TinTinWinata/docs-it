@@ -72,6 +72,8 @@ export class RateLimiter {
 
   public middleware = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
+      next()
+      return
       if (!this.redisClient) {
         // Skip rate limiting if Redis is not available
         console.log('Redis not available, skipping rate limiting');

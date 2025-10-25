@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Docs-It - Side Panel</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="sidepanel-container">
+    <!-- Navigation Sidebar -->
+    <nav class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <img src="../assets/icons/icon48.png" alt="Docs-It Logo" class="logo-icon">
+          <span class="logo-text">Docs-It</span>
+        </div>
+        <div class="user-status" id="userStatus">
+          <span class="status-indicator offline"></span>
+          <span class="status-text">Not Connected</span>
+        </div>
+      </div>
+
+      <div class="nav-menu">
+        <nav-item class="nav-item active" data-section="dashboard">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-text">Dashboard</span>
+        </nav-item>
+        <nav-item class="nav-item" data-section="documents">
+          <span class="nav-icon">📄</span>
+          <span class="nav-text">Documents</span>
+          <span class="nav-badge" id="documentsCount">0</span>
+        </nav-item>
+        <nav-item class="nav-item" data-section="recordings">
+          <span class="nav-icon">🎬</span>
+          <span class="nav-text">Recording</span>
+        </nav-item>
+        <nav-item class="nav-item" data-section="settings">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-text">Settings</span>
+        </nav-item>
+      </div>
+
+      <div class="sidebar-footer">
+        <nav-item class="nav-item" id="helpNav">
+          <span class="nav-icon">❓</span>
+          <span class="nav-text">Help</span>
+        </nav-item>
+        <nav-item class="nav-item" id="logoutNav" style="display: none;">
+          <span class="nav-icon">🚪</span>
+          <span class="nav-text">Logout</span>
+        </nav-item>
+      </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Auth Section -->
+      <section id="authSection" class="content-section">
+        <div class="auth-welcome">
+          <div class="auth-icon">📚</div>
+          <h1>Welcome to Docs-It</h1>
+          <p>Transform your workflow with intelligent documentation generation</p>
+          <div class="auth-actions">
+            <button id="loginBtn" class="btn btn-primary btn-large">
+              <span class="btn-icon">🔐</span>
+              Sign In
+            </button>
+            <button id="signupBtn" class="btn btn-secondary btn-large">
+              <span class="btn-icon">✨</span>
+              Sign Up
+            </button>
+          </div>
+          <div class="auth-features">
+            <div class="feature-item">
+              <span class="feature-icon">🎬</span>
+              <span class="feature-text">Screen Recording</span>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">📷</span>
+              <span class="feature-text">Smart Screenshots</span>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">📄</span>
+              <span class="feature-text">Auto Documentation</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dashboard Section -->
+      <section id="dashboardSection" class="content-section" style="display: none;">
+        <div class="section-header">
+          <h2>Dashboard</h2>
+          <div class="section-actions">
+            <button id="quickScreenshot" class="btn btn-secondary btn-small">
+              <span class="btn-icon">📷</span>
+              Screenshot
+            </button>
+          </div>
+        </div>
+
+        <!-- Recording Status Card -->
+        <div class="status-card" id="recordingStatus">
+          <div class="status-header">
+            <h3>Recording Status</h3>
+            <div class="status-indicator-container">
+              <span class="status-dot idle"></span>
+              <span class="status-text">Ready</span>
+            </div>
+          </div>
+          <div class="recording-controls">
+            <button id="startRecordingBtn" class="btn btn-record btn-full">
+              <span class="btn-icon">●</span>
+              Start Recording
+            </button>
+            <button id="stopRecordingBtn" class="btn btn-stop btn-full" style="display: none;">
+              <span class="btn-icon">■</span>
+              Stop Recording
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">📄</div>
+            <div class="stat-content">
+              <div class="stat-value" id="docsThisMonth">0</div>
+              <div class="stat-label">Documents</div>
+              <div class="stat-sublabel">This month</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">⏱️</div>
+            <div class="stat-content">
+              <div class="stat-value" id="recordingTime">0m</div>
+              <div class="stat-label">Recording</div>
+              <div class="stat-sublabel">Current session</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🏆</div>
+            <div class="stat-content">
+              <div class="stat-value" id="planType">Free</div>
+              <div class="stat-label">Plan</div>
+              <div class="stat-sublabel">Current tier</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="activity-section">
+          <div class="section-subheader collapsible" data-target="recentDocuments">
+            <h3>Recent Documents</h3>
+            <div class="section-controls">
+              <button class="btn-text" id="viewAllDocs">View All</button>
+              <button class="collapse-toggle" data-target="recentDocuments">
+                <span class="collapse-icon">▼</span>
+              </button>
+            </div>
+          </div>
+          <div id="recentDocuments" class="documents-list collapsible-content expanded">
+            <div class="empty-state">
+              <span class="empty-icon">📄</span>
+              <p>No documents yet</p>
+              <p class="empty-sublabel">Start recording to create your first documentation!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Documents Section -->
+      <section id="documentsSection" class="content-section" style="display: none;">
+        <div class="section-header">
+          <h2>My Documents</h2>
+          <div class="section-actions">
+            <div class="search-container">
+              <input type="text" id="documentSearch" placeholder="Search documents..." class="search-input">
+              <span class="search-icon">🔍</span>
+            </div>
+            <button class="btn btn-primary btn-small">
+              <span class="btn-icon">➕</span>
+              New
+            </button>
+          </div>
+        </div>
+
+        <div class="documents-toolbar">
+          <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="all">All</button>
+            <button class="filter-tab" data-filter="published">Published</button>
+            <button class="filter-tab" data-filter="draft">Drafts</button>
+          </div>
+          <div class="sort-options">
+            <select id="sortDocuments" class="sort-select">
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+              <option value="title">By Title</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="documents-container">
+          <div class="section-subheader collapsible" data-target="documentsList">
+            <h4>Documents</h4>
+            <div class="section-controls">
+              <button class="collapse-toggle" data-target="documentsList">
+                <span class="collapse-icon">▼</span>
+              </button>
+            </div>
+          </div>
+          <div id="documentsList" class="documents-grid collapsible-content expanded">
+            <!-- Documents will be populated here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Recording Section -->
+      <section id="recordingSection" class="content-section" style="display: none;">
+        <div class="section-header">
+          <h2>Recording Studio</h2>
+          <div class="recording-timer" id="recordingTimer" style="display: none;">
+            <span class="timer-icon">⏱️</span>
+            <span class="timer-text">00:00</span>
+          </div>
+        </div>
+
+        <div class="recording-workspace">
+          <div class="recording-setup">
+            <div class="setup-card">
+              <h3>🎬 Screen Recording</h3>
+              <p>Capture your screen activity with intelligent documentation generation</p>
+              <div class="recording-options">
+                <label class="option-item">
+                  <input type="checkbox" id="recordAudio" checked>
+                  <span class="checkmark"></span>
+                  Record audio narration
+                </label>
+                <label class="option-item">
+                  <input type="checkbox" id="highlightClicks" checked>
+                  <span class="checkmark"></span>
+                  Highlight mouse clicks
+                </label>
+                <label class="option-item">
+                  <input type="checkbox" id="autoScroll" checked>
+                  <span class="checkmark"></span>
+                  Auto-scroll detection
+                </label>
+              </div>
+            </div>
+
+            <div class="setup-card">
+              <h3>📷 Screenshots</h3>
+              <p>Take smart screenshots during your recording session</p>
+              <div class="screenshot-actions">
+                <button id="screenshotBtn" class="btn btn-secondary btn-full">
+                  <span class="btn-icon">📷</span>
+                  Take Screenshot
+                </button>
+                <button id="burstModeBtn" class="btn btn-outline btn-full">
+                  <span class="btn-icon">⚡</span>
+                  Burst Mode (5 shots)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings Section -->
+      <section id="settingsSection" class="content-section" style="display: none;">
+        <div class="section-header">
+          <h2>Settings</h2>
+        </div>
+
+        <div class="settings-content">
+          <div class="settings-group">
+            <h3>General</h3>
+            <div class="setting-item">
+              <label class="setting-label">
+                <span>Auto-save recordings</span>
+                <input type="checkbox" id="autoSave" checked>
+                <span class="toggle-switch"></span>
+              </label>
+            </div>
+            <div class="setting-item">
+              <label class="setting-label">
+                <span>Show notifications</span>
+                <input type="checkbox" id="showNotifications" checked>
+                <span class="toggle-switch"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <h3>Recording Quality</h3>
+            <div class="setting-item">
+              <label for="videoQuality">Video Quality</label>
+              <select id="videoQuality" class="setting-select">
+                <option value="high">High (1080p)</option>
+                <option value="medium" selected>Medium (720p)</option>
+                <option value="low">Low (480p)</option>
+              </select>
+            </div>
+            <div class="setting-item">
+              <label for="frameRate">Frame Rate</label>
+              <select id="frameRate" class="setting-select">
+                <option value="30" selected>30 FPS</option>
+                <option value="60">60 FPS</option>
+                <option value="15">15 FPS</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <h3>Storage</h3>
+            <div class="storage-info">
+              <div class="storage-usage">
+                <span class="storage-label">Used:</span>
+                <span class="storage-value" id="storageUsed">0 MB</span>
+              </div>
+              <div class="storage-limit">
+                <span class="storage-label">Limit:</span>
+                <span class="storage-value" id="storageLimit">100 MB</span>
+              </div>
+            </div>
+            <button class="btn btn-outline btn-small">Clear Cache</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">Loading...</div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="sidepanel.js" type="module"></script>
+</body>
+</html>
